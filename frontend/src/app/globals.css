@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===== IRO design tokens. Mirror DESIGN.md. Use semantic classes, never raw values. ===== */
+:root {
+  --radius: 0.75rem;
+
+  --background: #ffffff;
+  --foreground: #1f2a27;
+  --card: #ffffff;
+  --card-foreground: #1f2a27;
+  --popover: #ffffff;
+  --popover-foreground: #1f2a27;
+
+  --primary: #08513e; /* emerald (measured) */
+  --primary-foreground: #ffffff;
+  --secondary: #f6f2e8; /* ivory (derived) */
+  --secondary-foreground: #08513e;
+  --muted: #f3efe6;
+  --muted-foreground: #5b6b66;
+  --accent: #db9e31; /* gold (measured) */
+  --accent-foreground: #042a20;
+  --destructive: #c0392b;
+  --border: #e4dccb;
+  --input: #e4dccb;
+  --ring: #08513e;
+
+  /* brand extras */
+  --emerald-deep: #004936; /* skyline silhouettes (measured) */
+  --forest: #063f31; /* footer, drawer, CTA band */
+  --gold-deep: #8f6212; /* gold button edge */
+  --on-emerald: #edfdf9; /* text on emerald (measured) */
+  --ivory: #f6f2e8;
+}
+
+/* Admin only. The public site has no dark mode. */
+.dark {
+  --background: #0f1a17;
+  --foreground: #edfdf9;
+  --card: #14231f;
+  --card-foreground: #edfdf9;
+  --popover: #14231f;
+  --popover-foreground: #edfdf9;
+  --primary: #3fae8c;
+  --primary-foreground: #042a20;
+  --secondary: #1a2d28;
+  --secondary-foreground: #edfdf9;
+  --muted: #1a2d28;
+  --muted-foreground: #9db3ab;
+  --accent: #db9e31;
+  --accent-foreground: #042a20;
+  --destructive: #e5675a;
+  --border: #25382f;
+  --input: #25382f;
+  --ring: #3fae8c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-emerald-deep: var(--emerald-deep);
+  --color-forest: var(--forest);
+  --color-gold-deep: var(--gold-deep);
+  --color-on-emerald: var(--on-emerald);
+  --color-ivory: var(--ivory);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-body-active);
+  --font-display: var(--font-display-active);
+
+  --container-site: 1370px;
+}
+
+/* ===== Per-locale fonts ===== */
+:root {
+  --font-body-active: var(--font-epilogue), sans-serif;
+  --font-display-active: var(--font-cinzel), Georgia, serif;
+}
+:lang(bn) {
+  --font-body-active:
+    var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
+  --font-display-active: var(--font-noto-serif-bengali), Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  html:lang(bn) body {
+    line-height: 1.8;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold;
+  }
+  html:lang(bn) h1,
+  html:lang(bn) h2,
+  html:lang(bn) h3,
+  html:lang(bn) h4 {
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--accent);
+  }
+}
+
+@layer components {
+  .section-y {
+    @apply py-16 md:py-24;
+  }
+  /* English-only uppercase for the hero headline. Bangla is never uppercased. */
+  .display-caps:lang(en) {
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

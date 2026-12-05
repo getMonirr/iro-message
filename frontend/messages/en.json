@@ -1,0 +1,59 @@
+{
+  "Common": {
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "details": "Details",
+    "backHome": "Back to home",
+    "by": "By",
+    "category": "Category",
+    "recentPosts": "Recent posts",
+    "categories": "Categories",
+    "empty": "Nothing has been added yet.",
+    "skipToContent": "Skip to content",
+    "playVideo": "Play video",
+    "closeVideo": "Close video"
+  },
+  "Header": {
+    "callUs": "Call Us:",
+    "namazTimings": "Namaz Timings",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "primaryNav": "Primary",
+    "language": "Language",
+    "home": "Home"
+  },
+  "Hero": {
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "goTo": "Go to slide {n}"
+  },
+  "Prayer": {
+    "begins": "Begins",
+    "iqamah": "Iqamah"
+  },
+  "Footer": {
+    "quickLinks": "Quick links",
+    "contactUs": "Contact us",
+    "followUs": "Follow us"
+  },
+  "Events": {
+    "location": "Location",
+    "time": "Time"
+  },
+  "Contact": {
+    "name": "Your name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "subject": "Subject",
+    "message": "Your message",
+    "send": "Send message",
+    "success": "Thank you. Your message has been recorded (demo mode).",
+    "address": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved."
+  }
+}

@@ -1,0 +1,204 @@
+// Data contract shared by the frontend now and the Express backend later.
+// Every editable text is bilingual.
+
+export type Locale = "en" | "bn";
+
+export interface LocalizedText {
+  en: string;
+  bn: string;
+}
+
+export interface NavLink {
+  label: LocalizedText;
+  href: string;
+}
+
+export interface NavItem {
+  id: string;
+  label: LocalizedText;
+  href: string;
+  children?: NavItem[];
+}
+
+export type SocialPlatform = "facebook" | "x" | "linkedin" | "instagram" | "youtube";
+
+export interface SocialLink {
+  platform: SocialPlatform;
+  url: string;
+}
+
+export interface PrayerTime {
+  id: string;
+  name: LocalizedText;
+  begins: string; // "05:10 AM"
+  iqamah: string;
+}
+
+// ---------- Site settings ----------
+export interface SiteSettings {
+  orgName: LocalizedText;
+  orgShortName: string;
+  tagline: LocalizedText;
+  logo: string;
+  contact: { phone: string; email: string; address: LocalizedText; shortAddress: LocalizedText };
+  social: SocialLink[];
+  nav: NavItem[];
+  prayerTimes: { visible: boolean; items: PrayerTime[] };
+  footer: { about: LocalizedText; quickLinks: NavLink[]; copyright: LocalizedText };
+  footerCta: {
+    visible: boolean;
+    eyebrow: LocalizedText;
+    title: LocalizedText;
+    buttonLabel: LocalizedText;
+    href: string;
+  };
+  seo: { siteTitle: LocalizedText; description: LocalizedText; ogImage: string };
+}
+
+// ---------- Collections ----------
+export type PostType = "blog" | "news";
+
+export interface Post {
+  id: string;
+  slug: string;
+  type: PostType;
+  title: LocalizedText;
+  excerpt: LocalizedText;
+  content: LocalizedText; // paragraphs separated by a blank line
+  category: LocalizedText;
+  coverImage: string;
+  author: string;
+  publishedAt: string; // ISO date
+  isPublished: boolean;
+}
+
+export interface EventItem {
+  id: string;
+  slug: string;
+  title: LocalizedText;
+  excerpt: LocalizedText;
+  image: string;
+  startsAt: string; // ISO date-time
+  time: string;
+  location: LocalizedText;
+  isPublished: boolean;
+}
+
+export interface Person {
+  id: string;
+  name: string;
+  role: LocalizedText;
+  photo: string;
+  email?: string;
+  social: SocialLink[];
+}
+
+export interface Program {
+  id: string;
+  slug: string;
+  title: LocalizedText;
+  excerpt: LocalizedText;
+  image: string;
+}
+
+// ---------- Pages and sections ----------
+export interface CtaLink {
+  label: LocalizedText;
+  href: string;
+}
+
+export interface HeroData {
+  slides: {
+    id: string;
+    image: string;
+    imageAlt: LocalizedText;
+    title: LocalizedText;
+    subtitle: LocalizedText;
+    cta: CtaLink;
+  }[];
+}
+
+export interface AboutData {
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  description: LocalizedText; // paragraphs separated by a blank line
+  image: string;
+  imageAlt: LocalizedText;
+  videoUrl?: string; // YouTube embed URL
+  points: { id: string; icon: "vision" | "mission" | "values"; title: LocalizedText; text: LocalizedText }[];
+  cta?: CtaLink;
+}
+
+export interface StatsData {
+  items: { id: string; value: number; suffix?: string; label: LocalizedText }[];
+}
+
+export interface CardGridData {
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  intro?: LocalizedText;
+  columns: 3 | 4;
+  source: "programs";
+  limit: number;
+  background: "light" | "ivory";
+}
+
+export interface PrayerTimesData {
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  intro?: LocalizedText;
+}
+
+export type FeedCollection = "blog" | "news" | "events" | "scholars" | "programs";
+
+export interface CollectionFeedData {
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  intro?: LocalizedText;
+  collection: FeedCollection;
+  limit: number;
+  viewAll?: CtaLink;
+  background: "light" | "ivory";
+}
+
+export interface RichTextData {
+  title?: LocalizedText;
+  body: LocalizedText;
+}
+
+export interface ContactData {
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  intro: LocalizedText;
+}
+
+interface BaseSection {
+  id: string;
+  visible: boolean;
+}
+
+export type Section =
+  | (BaseSection & { type: "hero"; data: HeroData })
+  | (BaseSection & { type: "about"; data: AboutData })
+  | (BaseSection & { type: "stats"; data: StatsData })
+  | (BaseSection & { type: "cardGrid"; data: CardGridData })
+  | (BaseSection & { type: "prayerTimes"; data: PrayerTimesData })
+  | (BaseSection & { type: "collectionFeed"; data: CollectionFeedData })
+  | (BaseSection & { type: "richText"; data: RichTextData })
+  | (BaseSection & { type: "contact"; data: ContactData });
+
+export type SectionType = Section["type"];
+
+export interface PageSeo {
+  title: LocalizedText;
+  description: LocalizedText;
+  image?: string;
+}
+
+export interface Page {
+  id: string;
+  slug: string; // "home", "about", "contact", "blog", ...
+  title: LocalizedText;
+  seo: PageSeo;
+  sections: Section[];
+}
