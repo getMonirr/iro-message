@@ -138,10 +138,17 @@ export interface HeroData {
   }[];
 }
 
+export interface SectionStarterData {
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  icon: string;
+}
+
 export interface AboutData {
   eyebrow: LocalizedText;
   title: LocalizedText;
   description: LocalizedText; // paragraphs separated by a blank line
+  showHeading?: boolean;
   image: string;
   imageAlt: LocalizedText;
   videoUrl?: string; // YouTube embed URL
@@ -209,6 +216,7 @@ interface BaseSection {
 
 export type Section =
   | (BaseSection & { type: "hero"; data: HeroData })
+  | (BaseSection & { type: "sectionStarter"; data: SectionStarterData })
   | (BaseSection & { type: "about"; data: AboutData })
   | (BaseSection & { type: "stats"; data: StatsData })
   | (BaseSection & { type: "cardGrid"; data: CardGridData })

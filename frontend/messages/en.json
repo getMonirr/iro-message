@@ -58,6 +58,30 @@
     "phoneLabel": "Phone",
     "emailLabel": "Email"
   },
+  "PageSections": {
+    "sectionStarter": "Section starter",
+    "about": "About section",
+    "eyebrow": "Introductory line",
+    "title": "Heading",
+    "description": "Organization overview",
+    "image": "Image path",
+    "imageAlt": "Image description",
+    "videoUrl": "Video embed URL",
+    "videoHint": "Optional. Leave blank until a verified video URL is available.",
+    "vision": "Vision",
+    "mission": "Mission",
+    "values": "Values",
+    "pointTitle": "Card heading",
+    "pointText": "Card text",
+    "ctaLabel": "Link label",
+    "ctaHref": "Link destination",
+    "edit": "Edit section",
+    "save": "Save section",
+    "saved": "Section updated.",
+    "required": "Complete both languages before saving.",
+    "savedAbout": "About section updated.",
+    "aboutRequired": "Complete the required About fields in both languages."
+  },
   "NotFound": {
     "title": "Page not found",
     "text": "The page you are looking for does not exist or has been moved."

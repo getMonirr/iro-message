@@ -1,11 +1,18 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/adminAuth";
 import { slugify } from "@/lib/utils";
-import { deletePost, getPage, getSettings, savePage, savePost, saveSettings } from "@/services/contentService";
-import type { Post, PostType } from "@/types/content";
+import {
+  deletePost,
+  getPage,
+  getSettings,
+  savePage,
+  savePost,
+  saveSettings,
+} from "@/services/contentService";
+import type { Post, PostType, Section } from "@/types/content";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 
 const str = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 const refresh = () => revalidatePath("/", "layout");
@@ -19,12 +26,23 @@ export async function savePostAction(formData: FormData) {
     slug: slugify(str(formData, "slug") || titleEn) || `post-${Date.now()}`,
     type,
     title: { en: titleEn, bn: str(formData, "title_bn") },
-    excerpt: { en: str(formData, "excerpt_en"), bn: str(formData, "excerpt_bn") },
-    content: { en: str(formData, "content_en"), bn: str(formData, "content_bn") },
-    category: { en: str(formData, "category_en"), bn: str(formData, "category_bn") },
-    coverImage: str(formData, "coverImage") || "/images/placeholder-landscape.svg",
+    excerpt: {
+      en: str(formData, "excerpt_en"),
+      bn: str(formData, "excerpt_bn"),
+    },
+    content: {
+      en: str(formData, "content_en"),
+      bn: str(formData, "content_bn"),
+    },
+    category: {
+      en: str(formData, "category_en"),
+      bn: str(formData, "category_bn"),
+    },
+    coverImage:
+      str(formData, "coverImage") || "/images/placeholder-landscape.svg",
     author: str(formData, "author"),
-    publishedAt: str(formData, "publishedAt") || new Date().toISOString().slice(0, 10),
+    publishedAt:
+      str(formData, "publishedAt") || new Date().toISOString().slice(0, 10),
     isPublished: formData.get("isPublished") === "on",
   };
   await savePost(post);
@@ -44,7 +62,9 @@ export async function toggleSectionAction(formData: FormData) {
   const page = await getPage(str(formData, "pageSlug"));
   if (!page) return;
   const id = str(formData, "sectionId");
-  page.sections = page.sections.map((s) => (s.id === id ? { ...s, visible: !s.visible } : s));
+  page.sections = page.sections.map((s) =>
+    s.id === id ? { ...s, visible: !s.visible } : s,
+  );
   await savePage(page);
   refresh();
   revalidatePath("/admin/pages");
@@ -65,14 +85,129 @@ export async function moveSectionAction(formData: FormData) {
   revalidatePath("/admin/pages");
 }
 
+export async function saveSectionStarterAction(formData: FormData) {
+  await requireAdmin();
+  const page = await getPage(str(formData, "pageSlug"));
+  if (!page) redirect("/admin/pages?error=section-starter");
+
+  const sectionId = str(formData, "sectionId");
+  const eyebrowEn = str(formData, "eyebrow_en");
+  const eyebrowBn = str(formData, "eyebrow_bn");
+  const titleEn = str(formData, "title_en");
+  const titleBn = str(formData, "title_bn");
+  if (!eyebrowEn || !eyebrowBn || !titleEn || !titleBn) {
+    redirect("/admin/pages?error=section-starter");
+  }
+
+  const target = page.sections.find(
+    (section) => section.id === sectionId && section.type === "sectionStarter",
+  );
+  if (!target) redirect("/admin/pages?error=section-starter");
+
+  page.sections = page.sections.map((section) =>
+    section.id === sectionId && section.type === "sectionStarter"
+      ? {
+          ...section,
+          data: {
+            ...section.data,
+            eyebrow: { en: eyebrowEn, bn: eyebrowBn },
+            title: { en: titleEn, bn: titleBn },
+          },
+        }
+      : section,
+  );
+  await savePage(page);
+  refresh();
+  revalidatePath("/admin/pages");
+  redirect("/admin/pages?saved=section-starter");
+}
+
+export async function saveAboutSectionAction(formData: FormData) {
+  await requireAdmin();
+  const page = await getPage(str(formData, "pageSlug"));
+  if (!page) redirect("/admin/pages?error=about");
+
+  const sectionId = str(formData, "sectionId");
+  const target = page.sections.find(
+    (section): section is Extract<Section, { type: "about" }> =>
+      section.id === sectionId && section.type === "about",
+  );
+  if (!target) redirect("/admin/pages?error=about");
+
+  const localized = (key: string) => ({
+    en: str(formData, `${key}_en`),
+    bn: str(formData, `${key}_bn`),
+  });
+  const eyebrow = localized("eyebrow");
+  const title = localized("title");
+  const description = localized("description");
+  const imageAlt = localized("imageAlt");
+  const image = str(formData, "image");
+  const videoUrl = str(formData, "videoUrl");
+  const ctaHref = str(formData, "ctaHref");
+  const ctaLabel = localized("ctaLabel");
+  const points = target.data.points.map((point) => ({
+    ...point,
+    title: localized(`point_${point.id}_title`),
+    text: localized(`point_${point.id}_text`),
+  }));
+  const requiredText = [
+    eyebrow,
+    title,
+    description,
+    imageAlt,
+    ...points.flatMap((point) => [point.title, point.text]),
+  ];
+
+  if (
+    !image ||
+    requiredText.some((value) => !value.en || !value.bn) ||
+    (ctaHref && (!ctaLabel.en || !ctaLabel.bn))
+  ) {
+    redirect("/admin/pages?error=about");
+  }
+
+  page.sections = page.sections.map((section) =>
+    section.id === sectionId && section.type === "about"
+      ? {
+          ...section,
+          data: {
+            ...section.data,
+            eyebrow,
+            title,
+            description,
+            image,
+            imageAlt,
+            videoUrl: videoUrl || undefined,
+            points,
+            cta: ctaHref ? { label: ctaLabel, href: ctaHref } : undefined,
+          },
+        }
+      : section,
+  );
+  await savePage(page);
+  refresh();
+  revalidatePath("/admin/pages");
+  redirect("/admin/pages?saved=about");
+}
+
 export async function saveSettingsAction(formData: FormData) {
   await requireAdmin();
   const s = await getSettings();
-  s.tagline = { en: str(formData, "tagline_en"), bn: str(formData, "tagline_bn") };
+  s.tagline = {
+    en: str(formData, "tagline_en"),
+    bn: str(formData, "tagline_bn"),
+  };
   s.contact.phone = str(formData, "phone");
   s.contact.email = str(formData, "email");
-  s.contact.address = { en: str(formData, "address_en"), bn: str(formData, "address_bn") };
-  s.contact.shortAddress = { en: str(formData, "shortAddress_en"), bn: str(formData, "shortAddress_bn") };
+  s.contact.address = {
+    en: str(formData, "address_en"),
+    bn: str(formData, "address_bn"),
+  };
+  s.contact.shortAddress = {
+    en: str(formData, "shortAddress_en"),
+    bn: str(formData, "shortAddress_bn"),
+  };
   s.prayerTimes.visible = formData.get("prayerVisible") === "on";
   s.footerCta.visible = formData.get("ctaVisible") === "on";
   await saveSettings(s);

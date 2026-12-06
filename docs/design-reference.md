@@ -47,6 +47,12 @@ Layout: three columns (logo and blurb with socials, quick links, contact) and a 
 
 ## Home
 
+### Section starter
+
+Layout: centered ornament, 20px Cinzel eyebrow and 55px desktop / 32px mobile display heading on white. Used before the related section body.
+Editable fields: `SectionStarterData { icon, eyebrow, title }`.
+Screenshot reference: `Home page desktop view.png` and `Home page mobile view.png`.
+
 ### Hero
 
 Screenshot: `home-01-hero-header.png`. Layout: two columns (`1.05fr / 0.95fr`), text left aligned, `ArchFrame` image right, slides crossfade, pause button plus dashes.
@@ -58,7 +64,7 @@ Admin editor: TODO — add bilingual slide repeaters plus image, alt text, CTA, 
 
 Layout: image (with optional video modal) beside text. Eyebrow with star icon, H2, paragraph, two icon cards (Vision, Mission), link. Alternating `bg-background`.
 Editable fields: `AboutData { eyebrow, title, description, image, videoUrl?, points[], cta }`.
-Screenshot: TODO `home-02-about.png`.
+Screenshot: `template-screenshots/Home page desktop view.png` (full-page reference capture; no dedicated About crop is available).
 
 ### Prayer times (+ optional fundraising card)
 

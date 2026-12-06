@@ -141,7 +141,7 @@
   .section-y {
     @apply py-16 md:py-24;
   }
-  /* English-only uppercase for the hero headline. Bangla is never uppercased. */
+  /* English-only display casing; Bangla is never uppercased. */
   .display-caps:lang(en) {
     text-transform: uppercase;
   }

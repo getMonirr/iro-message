@@ -7,6 +7,7 @@ import { Contact } from "./Contact";
 import { Hero } from "./Hero";
 import { PrayerTimes } from "./PrayerTimes";
 import { RichText } from "./RichText";
+import { SectionStarter } from "./SectionStarter";
 import { Stats } from "./Stats";
 
 /**
@@ -41,6 +42,15 @@ export async function SectionRenderer({
                     ctaLabel: tx(s.cta.label, locale),
                     ctaHref: s.cta.href,
                   }))}
+                />
+              );
+            case "sectionStarter":
+              return (
+                <SectionStarter
+                  key={section.id}
+                  id={section.id}
+                  data={section.data}
+                  locale={locale}
                 />
               );
             case "about":
