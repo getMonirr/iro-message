@@ -14,7 +14,10 @@ const aboutSection = {
   type: "about" as const,
   data: {
     eyebrow: { en: "Welcome to IRO", bn: "IRO-তে স্বাগতম" },
-    title: { en: "A center for authentic Islamic knowledge", bn: "খাঁটি ইসলামী জ্ঞানের একটি কেন্দ্র" },
+    title: {
+      en: "A center for authentic Islamic knowledge",
+      bn: "খাঁটি ইসলামী জ্ঞানের একটি কেন্দ্র",
+    },
     description: {
       en: "Placeholder: write the organization introduction here from the prospectus.\n\nWe spread authentic Islamic knowledge and carry out social activities for the benefit of people.",
       bn: "প্লেসহোল্ডার: প্রসপেক্টাস থেকে প্রতিষ্ঠানের পরিচিতি এখানে লিখুন।\n\nআমরা খাঁটি ইসলামী জ্ঞান ছড়িয়ে দিই এবং মানুষের কল্যাণে সামাজিক কার্যক্রম পরিচালনা করি।",
@@ -26,16 +29,25 @@ const aboutSection = {
         id: "vision",
         icon: "vision" as const,
         title: { en: "Our Vision", bn: "আমাদের ভিশন" },
-        text: { en: "Placeholder vision statement.", bn: "প্লেসহোল্ডার ভিশন বিবরণ।" },
+        text: {
+          en: "Placeholder vision statement.",
+          bn: "প্লেসহোল্ডার ভিশন বিবরণ।",
+        },
       },
       {
         id: "mission",
         icon: "mission" as const,
         title: { en: "Our Mission", bn: "আমাদের মিশন" },
-        text: { en: "Placeholder mission statement.", bn: "প্লেসহোল্ডার মিশন বিবরণ।" },
+        text: {
+          en: "Placeholder mission statement.",
+          bn: "প্লেসহোল্ডার মিশন বিবরণ।",
+        },
       },
     ],
-    cta: { label: { en: "Learn more about us", bn: "আমাদের সম্পর্কে আরও জানুন" }, href: "/about" },
+    cta: {
+      label: { en: "Learn more about us", bn: "আমাদের সম্পর্কে আরও জানুন" },
+      href: "/about",
+    },
   },
 };
 
@@ -45,9 +57,24 @@ const statsSection = {
   type: "stats" as const,
   data: {
     items: [
-      { id: "s1", value: 0, suffix: "+", label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" } },
-      { id: "s2", value: 0, suffix: "+", label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" } },
-      { id: "s3", value: 0, suffix: "+", label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" } },
+      {
+        id: "s1",
+        value: 0,
+        suffix: "+",
+        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
+      },
+      {
+        id: "s2",
+        value: 0,
+        suffix: "+",
+        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
+      },
+      {
+        id: "s3",
+        value: 0,
+        suffix: "+",
+        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
+      },
     ],
   },
 };
@@ -64,42 +91,68 @@ export const pages: Page[] = [
         visible: true,
         type: "hero",
         data: {
+          backgroundImage: "/images/hero_bg.jpg.webp",
+          bottomDecoration: "/images/shape1_hero_section_bottom_part.webp",
           slides: [
             {
               id: "slide-1",
-              image: "/images/placeholder-portrait.svg",
-              imageAlt: { en: "Placeholder photo", bn: "প্লেসহোল্ডার ছবি" },
+              image: "/images/hero_image_1.png.webp",
+              imageAlt: {
+                en: "Placeholder photo for the first hero slide",
+                bn: "হিরোর প্রথম স্লাইডের জন্য অস্থায়ী ছবি",
+              },
               title: {
-                en: "Spreading authentic Islamic knowledge to mankind",
-                bn: "মানবজাতির কাছে খাঁটি ইসলামী জ্ঞান পৌঁছে দেওয়া",
+                en: "Building an ideal society in the light of pure knowledge",
+                bn: "বিশুদ্ধ জ্ঞানের আলোয় একটি আদর্শ সমাজ নির্মাণ",
               },
               subtitle: {
-                en: "IRO is a center for research, education and community service.",
-                bn: "IRO গবেষণা, শিক্ষা ও সমাজসেবার একটি কেন্দ্র।",
+                en: "Dedicated to education, research, dawah and service, in the light of the Quran and authentic Sunnah.",
+                bn: "কুরআন ও সহীহ সুন্নাহর আলোকে শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণে নিবেদিত।",
               },
-              cta: { label: { en: "Explore our programs", bn: "আমাদের কার্যক্রম দেখুন" }, href: "/programs" },
+              cta: {
+                label: { en: "Our programs", bn: "আমাদের কার্যক্রম" },
+                href: "/programs",
+              },
             },
             {
               id: "slide-2",
-              image: "/images/placeholder-portrait.svg",
-              imageAlt: { en: "Placeholder photo", bn: "প্লেসহোল্ডার ছবি" },
-              title: { en: "Learn, reflect and grow together", bn: "একসাথে শিখি, ভাবি ও এগিয়ে যাই" },
-              subtitle: {
-                en: "Join our classes, study circles and public lectures.",
-                bn: "আমাদের ক্লাস, স্টাডি সার্কেল ও প্রকাশ্য আলোচনায় যোগ দিন।",
+              image: "/images/hero_image_2.png.webp",
+              imageAlt: {
+                en: "Placeholder photo for the second hero slide",
+                bn: "হিরোর দ্বিতীয় স্লাইডের জন্য অস্থায়ী ছবি",
               },
-              cta: { label: { en: "See upcoming events", bn: "আসন্ন আয়োজন দেখুন" }, href: "/events" },
+              title: {
+                en: "Spreading authentic Islamic knowledge to mankind",
+                bn: "মানবজাতির কাছে বিশুদ্ধ ইসলামী জ্ঞান পৌঁছে দেওয়া",
+              },
+              subtitle: {
+                en: "Study circles, an open library, Quran and Fard 'Ayn classes: for everyone.",
+                bn: "পাঠচক্র, ওপেন লাইব্রেরি, কুরআন ও ফরযে 'আইন শিক্ষা: সবার জন্য।",
+              },
+              cta: {
+                label: { en: "Learn about IRO", bn: "IRO সম্পর্কে জানুন" },
+                href: "/about",
+              },
             },
             {
               id: "slide-3",
-              image: "/images/placeholder-portrait.svg",
-              imageAlt: { en: "Placeholder photo", bn: "প্লেসহোল্ডার ছবি" },
-              title: { en: "Serving people through social activities", bn: "সামাজিক কার্যক্রমের মাধ্যমে মানুষের সেবা" },
-              subtitle: {
-                en: "Read about our recent work in the community.",
-                bn: "সমাজে আমাদের সাম্প্রতিক কাজ সম্পর্কে পড়ুন।",
+              image: "/images/hero_image_3.png.webp",
+              imageAlt: {
+                en: "Placeholder photo for the third hero slide",
+                bn: "হিরোর তৃতীয় স্লাইডের জন্য অস্থায়ী ছবি",
               },
-              cta: { label: { en: "Read our news", bn: "আমাদের সংবাদ পড়ুন" }, href: "/news" },
+              title: {
+                en: "Let knowledge become action and serve society",
+                bn: "জ্ঞান আমলে রূপ নিক, সমাজ কল্যাণে এগিয়ে যাক",
+              },
+              subtitle: {
+                en: "Winter clothing, tree planting and educational support: standing with people.",
+                bn: "শীতবস্ত্র বিতরণ, বৃক্ষরোপণ ও শিক্ষা সহায়তা: মানুষের পাশে আমরা।",
+              },
+              cta: {
+                label: { en: "Get involved", bn: "যুক্ত হোন" },
+                href: "/contact",
+              },
             },
           ],
         },
@@ -112,7 +165,10 @@ export const pages: Page[] = [
         data: {
           eyebrow: { en: "Prayer times", bn: "নামাজের সময়" },
           title: { en: "Daily prayer schedule", bn: "দৈনিক নামাজের সময়সূচি" },
-          intro: { en: "Placeholder times. Update them in the admin.", bn: "প্লেসহোল্ডার সময়। অ্যাডমিন থেকে হালনাগাদ করুন।" },
+          intro: {
+            en: "Placeholder times. Update them in the admin.",
+            bn: "প্লেসহোল্ডার সময়। অ্যাডমিন থেকে হালনাগাদ করুন।",
+          },
         },
       },
       {
@@ -142,7 +198,10 @@ export const pages: Page[] = [
           title: { en: "Recent articles", bn: "সাম্প্রতিক প্রবন্ধ" },
           collection: "blog",
           limit: 3,
-          viewAll: { label: { en: "View all articles", bn: "সব প্রবন্ধ দেখুন" }, href: "/blog" },
+          viewAll: {
+            label: { en: "View all articles", bn: "সব প্রবন্ধ দেখুন" },
+            href: "/blog",
+          },
           background: "light",
         },
       },
@@ -165,7 +224,10 @@ export const pages: Page[] = [
           title: { en: "Scholars and team", bn: "আলেম ও দল" },
           collection: "scholars",
           limit: 4,
-          viewAll: { label: { en: "Meet everyone", bn: "সবাইকে দেখুন" }, href: "/scholars" },
+          viewAll: {
+            label: { en: "Meet everyone", bn: "সবাইকে দেখুন" },
+            href: "/scholars",
+          },
           background: "ivory",
         },
       },
@@ -183,7 +245,10 @@ export const pages: Page[] = [
         type: "contact",
         data: {
           eyebrow: { en: "Get in touch", bn: "যোগাযোগ করুন" },
-          title: { en: "We would love to hear from you", bn: "আপনার কথা শুনতে আমরা আগ্রহী" },
+          title: {
+            en: "We would love to hear from you",
+            bn: "আপনার কথা শুনতে আমরা আগ্রহী",
+          },
           intro: {
             en: "Send us a message and we will reply as soon as we can.",
             bn: "আমাদের বার্তা পাঠান, আমরা যত দ্রুত সম্ভব উত্তর দেব।",
@@ -192,9 +257,27 @@ export const pages: Page[] = [
       },
     ],
   },
-  { id: "page-blog", slug: "blog", title: { en: "Blog", bn: "ব্লগ" }, seo: seo("Blog", "ব্লগ"), sections: [] },
-  { id: "page-news", slug: "news", title: { en: "News", bn: "সংবাদ" }, seo: seo("News", "সংবাদ"), sections: [] },
-  { id: "page-events", slug: "events", title: { en: "Events", bn: "আয়োজন" }, seo: seo("Events", "আয়োজন"), sections: [] },
+  {
+    id: "page-blog",
+    slug: "blog",
+    title: { en: "Blog", bn: "ব্লগ" },
+    seo: seo("Blog", "ব্লগ"),
+    sections: [],
+  },
+  {
+    id: "page-news",
+    slug: "news",
+    title: { en: "News", bn: "সংবাদ" },
+    seo: seo("News", "সংবাদ"),
+    sections: [],
+  },
+  {
+    id: "page-events",
+    slug: "events",
+    title: { en: "Events", bn: "আয়োজন" },
+    seo: seo("Events", "আয়োজন"),
+    sections: [],
+  },
   {
     id: "page-scholars",
     slug: "scholars",

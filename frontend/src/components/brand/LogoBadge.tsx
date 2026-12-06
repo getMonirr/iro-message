@@ -1,20 +1,41 @@
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 /** Gold tab hanging from the top edge with a scalloped point (original shape, not the theme's asset). */
-export function LogoBadge({ src, alt, className }: { src: string; alt: string; className?: string }) {
+export function LogoBadge({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
   return (
     <Link
       href="/"
       aria-label={alt}
-      className={cn(
-        "flex aspect-[0.9] w-28 items-start justify-center bg-accent pt-5 sm:w-36 lg:w-52 lg:pt-9",
-        "[clip-path:polygon(0_0,100%_0,100%_76%,88%_82%,64%_91%,50%_100%,36%_91%,12%_82%,0_76%)]",
-        className,
-      )}
+      className={cn("relative block aspect-[0.9636] w-28", className)}
     >
-      <Image src={src} alt="" width={160} height={120} className="h-auto w-3/5" priority />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-accent"
+        style={{
+          maskImage: "url('/images/Header_logo_container.svg')",
+          WebkitMaskImage: "url('/images/Header_logo_container.svg')",
+          maskSize: "100% 100%",
+          WebkitMaskSize: "100% 100%",
+        }}
+      />
+      <Image
+        src={src}
+        alt=""
+        width={160}
+        height={120}
+        className="absolute top-[15%] left-1/2 w-[58%] -translate-x-1/2 object-contain"
+        priority
+      />
     </Link>
   );
 }

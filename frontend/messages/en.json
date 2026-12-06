@@ -20,9 +20,15 @@
     "close": "Close menu",
     "primaryNav": "Primary",
     "language": "Language",
-    "home": "Home"
+    "home": "Home",
+    "donation": "Donation",
+    "english": "English",
+    "bangla": "Bangla",
+    "englishCode": "EN",
+    "banglaCode": "BN"
   },
   "Hero": {
+    "carousel": "Featured content",
     "pause": "Pause slideshow",
     "play": "Play slideshow",
     "goTo": "Go to slide {n}"

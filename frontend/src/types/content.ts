@@ -20,7 +20,12 @@ export interface NavItem {
   children?: NavItem[];
 }
 
-export type SocialPlatform = "facebook" | "x" | "linkedin" | "instagram" | "youtube";
+export type SocialPlatform =
+  | "facebook"
+  | "x"
+  | "linkedin"
+  | "instagram"
+  | "youtube";
 
 export interface SocialLink {
   platform: SocialPlatform;
@@ -40,11 +45,20 @@ export interface SiteSettings {
   orgShortName: string;
   tagline: LocalizedText;
   logo: string;
-  contact: { phone: string; email: string; address: LocalizedText; shortAddress: LocalizedText };
+  contact: {
+    phone: string;
+    email: string;
+    address: LocalizedText;
+    shortAddress: LocalizedText;
+  };
   social: SocialLink[];
   nav: NavItem[];
   prayerTimes: { visible: boolean; items: PrayerTime[] };
-  footer: { about: LocalizedText; quickLinks: NavLink[]; copyright: LocalizedText };
+  footer: {
+    about: LocalizedText;
+    quickLinks: NavLink[];
+    copyright: LocalizedText;
+  };
   footerCta: {
     visible: boolean;
     eyebrow: LocalizedText;
@@ -52,7 +66,11 @@ export interface SiteSettings {
     buttonLabel: LocalizedText;
     href: string;
   };
-  seo: { siteTitle: LocalizedText; description: LocalizedText; ogImage: string };
+  seo: {
+    siteTitle: LocalizedText;
+    description: LocalizedText;
+    ogImage: string;
+  };
 }
 
 // ---------- Collections ----------
@@ -108,6 +126,8 @@ export interface CtaLink {
 }
 
 export interface HeroData {
+  backgroundImage: string;
+  bottomDecoration: string;
   slides: {
     id: string;
     image: string;
@@ -125,7 +145,12 @@ export interface AboutData {
   image: string;
   imageAlt: LocalizedText;
   videoUrl?: string; // YouTube embed URL
-  points: { id: string; icon: "vision" | "mission" | "values"; title: LocalizedText; text: LocalizedText }[];
+  points: {
+    id: string;
+    icon: "vision" | "mission" | "values";
+    title: LocalizedText;
+    text: LocalizedText;
+  }[];
   cta?: CtaLink;
 }
 
@@ -149,7 +174,12 @@ export interface PrayerTimesData {
   intro?: LocalizedText;
 }
 
-export type FeedCollection = "blog" | "news" | "events" | "scholars" | "programs";
+export type FeedCollection =
+  | "blog"
+  | "news"
+  | "events"
+  | "scholars"
+  | "programs";
 
 export interface CollectionFeedData {
   eyebrow: LocalizedText;

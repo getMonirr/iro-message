@@ -12,7 +12,7 @@ Direction: a warm, dignified institutional look taken from the Muezzin Islamic C
 | `emerald-deep`      | `#004936` | Skyline silhouettes, deeper panels                                              | measured        |
 | `forest`            | `#063f31` | Footer, mobile menu, CTA band                                                   | derived         |
 | `accent`            | `#db9e31` | Gold. Fills, borders, frame, active dots, gold button                           | measured        |
-| `gold-deep`         | `#8f6212` | Gold button 3D edge; eyebrow text on light (5.4:1)                              | derived         |
+| `gold-deep`         | `#8f6212` | Gold button edge and eyebrow text on light (5.4:1)                              | derived         |
 | `accent-foreground` | `#042a20` | Text on gold fills (6.2:1)                                                      | derived         |
 | `on-emerald`        | `#edfdf9` | Text on emerald                                                                 | measured        |
 | `background`        | `#ffffff` | Default section                                                                 | derived         |
@@ -22,7 +22,7 @@ Direction: a warm, dignified institutional look taken from the Muezzin Islamic C
 | `border` / `input`  | `#e4dccb` | Hairlines, inputs                                                               | derived         |
 | `destructive`       | `#c0392b` | Errors, delete                                                                  | derived         |
 
-Rules: gold is never body text on white (2.4:1). The original theme puts white text on gold buttons (~2.4:1); we deliberately use `accent-foreground` for accessibility. Only one accent (gold). Public site has no dark mode; a `.dark` token set exists for the admin only.
+Rules: gold is never body text on white (2.4:1). Bright `accent` fills pair with `accent-foreground` (6.2:1). The current hero and donation CTAs use the requested white foreground on `accent`; this combination is about 2.4:1 and does not meet WCAG AA for normal-size text. Use `gold-deep` or `accent-foreground` if AA contrast is required. Only one accent (gold). Public site has no dark mode; a `.dark` token set exists for the admin only.
 
 ## Typography
 

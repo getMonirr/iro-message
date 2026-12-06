@@ -13,7 +13,13 @@ import { Stats } from "./Stats";
  * Maps each section `type` to its component. To add a section type:
  * types/content.ts -> component -> a case here -> admin editor -> data/pages.ts -> messages.
  */
-export async function SectionRenderer({ sections, locale }: { sections: Section[]; locale: Locale }) {
+export async function SectionRenderer({
+  sections,
+  locale,
+}: {
+  sections: Section[];
+  locale: Locale;
+}) {
   return (
     <>
       {sections
@@ -24,6 +30,8 @@ export async function SectionRenderer({ sections, locale }: { sections: Section[
               return (
                 <Hero
                   key={section.id}
+                  backgroundImage={section.data.backgroundImage}
+                  bottomDecoration={section.data.bottomDecoration}
                   slides={section.data.slides.map((s) => ({
                     id: s.id,
                     image: s.image,
@@ -36,19 +44,49 @@ export async function SectionRenderer({ sections, locale }: { sections: Section[
                 />
               );
             case "about":
-              return <About key={section.id} data={section.data} locale={locale} />;
+              return (
+                <About key={section.id} data={section.data} locale={locale} />
+              );
             case "stats":
-              return <Stats key={section.id} data={section.data} locale={locale} />;
+              return (
+                <Stats key={section.id} data={section.data} locale={locale} />
+              );
             case "cardGrid":
-              return <CardGrid key={section.id} data={section.data} locale={locale} />;
+              return (
+                <CardGrid
+                  key={section.id}
+                  data={section.data}
+                  locale={locale}
+                />
+              );
             case "prayerTimes":
-              return <PrayerTimes key={section.id} data={section.data} locale={locale} />;
+              return (
+                <PrayerTimes
+                  key={section.id}
+                  data={section.data}
+                  locale={locale}
+                />
+              );
             case "collectionFeed":
-              return <CollectionFeed key={section.id} data={section.data} locale={locale} />;
+              return (
+                <CollectionFeed
+                  key={section.id}
+                  data={section.data}
+                  locale={locale}
+                />
+              );
             case "richText":
-              return <RichText key={section.id} data={section.data} locale={locale} />;
+              return (
+                <RichText
+                  key={section.id}
+                  data={section.data}
+                  locale={locale}
+                />
+              );
             case "contact":
-              return <Contact key={section.id} data={section.data} locale={locale} />;
+              return (
+                <Contact key={section.id} data={section.data} locale={locale} />
+              );
             default: {
               const exhaustive: never = section;
               return exhaustive;

@@ -20,9 +20,15 @@
     "close": "মেনু বন্ধ করুন",
     "primaryNav": "প্রধান মেনু",
     "language": "ভাষা",
-    "home": "হোম"
+    "home": "হোম",
+    "donation": "দান করুন",
+    "english": "ইংরেজি",
+    "bangla": "বাংলা",
+    "englishCode": "EN",
+    "banglaCode": "BN"
   },
   "Hero": {
+    "carousel": "বিশেষ বিষয়বস্তু",
     "pause": "স্লাইডশো থামান",
     "play": "স্লাইডশো চালু করুন",
     "goTo": "স্লাইড {n}-এ যান"
