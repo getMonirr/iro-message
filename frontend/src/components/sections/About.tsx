@@ -53,7 +53,7 @@ export async function About({
               <p key={i}>{p}</p>
             ))}
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4">
             {data.points.map((pt) => {
               const Icon = icons[pt.icon];
               return (

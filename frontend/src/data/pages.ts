@@ -3,8 +3,8 @@ import type { Page } from "@/types/content";
 const seo = (en: string, bn: string) => ({
   title: { en, bn },
   description: {
-    en: "Islamic Research Organization (IRO), a non-political, non-profit institution for education, research, dawah and humanitarian service.",
-    bn: "IRO একটি অরাজনৈতিক, অলাভজনক প্রতিষ্ঠান; শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণে নিবেদিত।",
+    en: "Islamic Research Organization (IRO)",
+    bn: "ইসলামিক রিসার্চ অর্গানাইজেশন (IRO)",
   },
 });
 
@@ -19,13 +19,13 @@ const aboutSection = {
       bn: "জ্ঞান ও সমাজ গঠনের দীর্ঘমেয়াদি উদ্যোগ",
     },
     description: {
-      en: "Founded in 2016, Islamic Research Organization (IRO) is a non-political, non-profit Islamic institution dedicated to education, research, dawah and humanitarian service. We believe the Quran and authentic Sunnah provide a complete way of life.\n\nThrough Islamic learning, research, education, dawah, publishing and welfare work, we seek positive change for individuals, families and society. IRO is a long-term platform that aims to nurture a generation grounded in knowledge, character, leadership and social responsibility.",
-      bn: "২০১৬ সালে প্রতিষ্ঠিত ইসলামিক রিসার্চ অর্গানাইজেশন (IRO) একটি অরাজনৈতিক, অলাভজনক এবং শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণে নিবেদিত ইসলামী প্রতিষ্ঠান। আমরা বিশ্বাস করি, পবিত্র কুরআন ও সহীহ সুন্নাহ মানবজাতির জন্য আল্লাহ প্রদত্ত পরিপূর্ণ জীবনব্যবস্থা।\n\nবিশুদ্ধ ইসলামী জ্ঞানচর্চা, গবেষণা, শিক্ষা, দাওয়াহ, প্রকাশনা ও মানবকল্যাণমূলক কার্যক্রমের মাধ্যমে ব্যক্তি, পরিবার ও সমাজে ইতিবাচক পরিবর্তন আনাই আমাদের অঙ্গীকার। IRO জ্ঞান, চরিত্র, নেতৃত্ব ও সামাজিক দায়িত্ববোধসম্পন্ন মুসলিম প্রজন্ম গড়ে তোলার একটি দীর্ঘমেয়াদি প্ল্যাটফর্ম।",
+      en: "Islamic Research Organization (IRO) is a non-political, non-profit Islamic institution dedicated to education, research, dawah and humanitarian service. We believe the Quran and authentic Sunnah provide a complete way of life.\n\nThrough Islamic learning, research, education, dawah, publishing and welfare work, we seek positive change for individuals, families and society. IRO is a long-term platform that aims to nurture a generation grounded in knowledge, character, leadership and social responsibility.",
+      bn: "ইসলামিক রিসার্চ অর্গানাইজেশন (IRO) একটি অরাজনৈতিক, অলাভজনক এবং শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণে নিবেদিত ইসলামী প্রতিষ্ঠান। আমরা বিশ্বাস করি, পবিত্র কুরআন ও সহীহ সুন্নাহ মানবজাতির জন্য আল্লাহ প্রদত্ত পরিপূর্ণ জীবনব্যবস্থা।\n\nবিশুদ্ধ ইসলামী জ্ঞানচর্চা, গবেষণা, শিক্ষা, দাওয়াহ, প্রকাশনা ও মানবকল্যাণমূলক কার্যক্রমের মাধ্যমে ব্যক্তি, পরিবার ও সমাজে ইতিবাচক পরিবর্তন আনাই আমাদের অঙ্গীকার। IRO জ্ঞান, চরিত্র, নেতৃত্ব ও সামাজিক দায়িত্ববোধসম্পন্ন মুসলিম প্রজন্ম গড়ে তোলার একটি দীর্ঘমেয়াদি প্ল্যাটফর্ম।",
     },
-    image: "/images/logo-mark.svg",
+    image: "/images/iro-about-placeholder.png",
     imageAlt: {
-      en: "IRO mark; organization photograph [TODO]",
-      bn: "IRO-এর প্রতীক; প্রতিষ্ঠানের ছবি [TODO]",
+      en: "Islamic Research Organization logo, used as an image placeholder",
+      bn: "ইসলামিক রিসার্চ অর্গানাইজেশনের লোগো, অস্থায়ী ছবি হিসেবে ব্যবহৃত",
     },
     points: [
       {
@@ -62,30 +62,21 @@ const statsSection = {
     items: [
       {
         id: "s1",
-        value: 300,
+        value: 0,
         suffix: "+",
-        label: {
-          en: "Library books [VERIFY current count]",
-          bn: "লাইব্রেরির বই [বর্তমান সংখ্যা যাচাই করুন]",
-        },
+        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
       },
       {
         id: "s2",
-        value: 350,
+        value: 0,
         suffix: "+",
-        label: {
-          en: "Families reached with winter clothing [VERIFY count]",
-          bn: "শীতবস্ত্র পেয়েছে এমন পরিবার [সংখ্যা যাচাই করুন]",
-        },
+        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
       },
       {
         id: "s3",
-        value: 300,
+        value: 0,
         suffix: "+",
-        label: {
-          en: "Students in knowledge competitions [VERIFY count]",
-          bn: "জ্ঞানভিত্তিক প্রতিযোগিতায় অংশগ্রহণকারী শিক্ষার্থী [সংখ্যা যাচাই করুন]",
-        },
+        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
       },
     ],
   },
@@ -103,23 +94,23 @@ export const pages: Page[] = [
         visible: true,
         type: "hero",
         data: {
-          backgroundImage: "/images/logo-mark.svg",
+          backgroundImage: "/images/hero_bg.jpg.webp",
           bottomDecoration: "/images/shape1_hero_section_bottom_part.webp",
           slides: [
             {
               id: "slide-1",
-              image: "/images/logo-mark.svg",
+              image: "/images/hero_image_1.png.webp",
               imageAlt: {
-                en: "IRO mark; hero photograph [TODO]",
-                bn: "IRO-এর প্রতীক; হিরো ছবির জন্য [TODO]",
+                en: "Placeholder photo for the first hero slide",
+                bn: "হিরোর প্রথম স্লাইডের জন্য অস্থায়ী ছবি",
               },
               title: {
-                en: "A commitment to a knowledge-based society",
-                bn: "জ্ঞানভিত্তিক সমাজ গঠনের অঙ্গীকার",
+                en: "Building an ideal society in the light of pure knowledge",
+                bn: "বিশুদ্ধ জ্ঞানের আলোয় একটি আদর্শ সমাজ নির্মাণ",
               },
               subtitle: {
-                en: "Education, research, dawah and humanitarian service in the light of the Quran and authentic Sunnah.",
-                bn: "পবিত্র কুরআন ও সহীহ সুন্নাহর আলোকে শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণ।",
+                en: "Dedicated to education, research, dawah and service, in the light of the Quran and authentic Sunnah.",
+                bn: "কুরআন ও সহীহ সুন্নাহর আলোকে শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণে নিবেদিত।",
               },
               cta: {
                 label: { en: "Our programs", bn: "আমাদের কার্যক্রম" },
@@ -128,18 +119,18 @@ export const pages: Page[] = [
             },
             {
               id: "slide-2",
-              image: "/images/logo-mark.svg",
+              image: "/images/hero_image_2.png.webp",
               imageAlt: {
-                en: "IRO mark; hero photograph [TODO]",
-                bn: "IRO-এর প্রতীক; হিরো ছবির জন্য [TODO]",
+                en: "Placeholder photo for the second hero slide",
+                bn: "হিরোর দ্বিতীয় স্লাইডের জন্য অস্থায়ী ছবি",
               },
               title: {
-                en: "Learning through the open library and Quran education",
-                bn: "ওপেন লাইব্রেরি ও কুরআন শিক্ষার মাধ্যমে জ্ঞানচর্চা",
+                en: "Spreading authentic Islamic knowledge to mankind",
+                bn: "মানবজাতির কাছে বিশুদ্ধ ইসলামী জ্ঞান পৌঁছে দেওয়া",
               },
               subtitle: {
-                en: "The library holds about 300 books and has about 100 regular readers [VERIFY figures]. Quran and Fard 'Ayn classes have run during Ramadan.",
-                bn: "লাইব্রেরিতে প্রায় ৩০০টি বই এবং প্রায় ১০০ জন নিয়মিত পাঠক রয়েছেন [সংখ্যা যাচাই করুন]। রমাদানে কুরআন ও ফরযে 'আইন শিক্ষা কার্যক্রম হয়েছে।",
+                en: "Study circles, an open library, Quran and Fard 'Ayn classes: for everyone.",
+                bn: "পাঠচক্র, ওপেন লাইব্রেরি, কুরআন ও ফরযে 'আইন শিক্ষা: সবার জন্য।",
               },
               cta: {
                 label: { en: "Learn about IRO", bn: "IRO সম্পর্কে জানুন" },
@@ -148,18 +139,18 @@ export const pages: Page[] = [
             },
             {
               id: "slide-3",
-              image: "/images/logo-mark.svg",
+              image: "/images/hero_image_3.png.webp",
               imageAlt: {
-                en: "IRO mark; hero photograph [TODO]",
-                bn: "IRO-এর প্রতীক; হিরো ছবির জন্য [TODO]",
+                en: "Placeholder photo for the third hero slide",
+                bn: "হিরোর তৃতীয় স্লাইডের জন্য অস্থায়ী ছবি",
               },
               title: {
-                en: "Knowledge in service of the community",
-                bn: "সমাজের কল্যাণে জ্ঞান ও কর্ম",
+                en: "Let knowledge become action and serve society",
+                bn: "জ্ঞান আমলে রূপ নিক, সমাজ কল্যাণে এগিয়ে যাক",
               },
               subtitle: {
-                en: "IRO reports annual winter clothing distribution and tree planting; reported figures need confirmation [VERIFY].",
-                bn: "IRO-র তথ্যে প্রতি বছর শীতবস্ত্র বিতরণ ও বৃক্ষরোপণ কার্যক্রমের কথা রয়েছে; উল্লেখিত সংখ্যা যাচাইসাপেক্ষ [VERIFY]।",
+                en: "Winter clothing, tree planting and educational support: standing with people.",
+                bn: "শীতবস্ত্র বিতরণ, বৃক্ষরোপণ ও শিক্ষা সহায়তা: মানুষের পাশে আমরা।",
               },
               cta: {
                 label: { en: "Get involved", bn: "যুক্ত হোন" },
@@ -194,8 +185,8 @@ export const pages: Page[] = [
           eyebrow: { en: "Prayer times", bn: "নামাজের সময়" },
           title: { en: "Daily prayer schedule", bn: "দৈনিক নামাজের সময়সূচি" },
           intro: {
-            en: "Prayer times are not provided in the prospectus.",
-            bn: "প্রসপেক্টাসে নামাজের সময়সূচি দেওয়া নেই।",
+            en: "Placeholder times. Update them in the admin.",
+            bn: "প্লেসহোল্ডার সময়। অ্যাডমিন থেকে হালনাগাদ করুন।",
           },
         },
       },
@@ -207,8 +198,8 @@ export const pages: Page[] = [
           eyebrow: { en: "What we do", bn: "আমরা যা করি" },
           title: { en: "Our programs", bn: "আমাদের কার্যক্রম" },
           intro: {
-            en: "Current and planned work includes Quran education, an open library, knowledge competitions, dawah training, research and publication, and social welfare.",
-            bn: "চলমান ও পরিকল্পিত কাজের মধ্যে রয়েছে কুরআন শিক্ষা, ওপেন লাইব্রেরি, জ্ঞানভিত্তিক প্রতিযোগিতা, দাওয়াহ প্রশিক্ষণ, গবেষণা ও প্রকাশনা এবং সমাজকল্যাণ।",
+            en: "Placeholder: a short introduction to the programs.",
+            bn: "প্লেসহোল্ডার: কার্যক্রমের সংক্ষিপ্ত পরিচিতি।",
           },
           columns: 4,
           source: "programs",
@@ -224,10 +215,6 @@ export const pages: Page[] = [
         data: {
           eyebrow: { en: "Latest from IRO", bn: "IRO-র সর্বশেষ" },
           title: { en: "Recent articles", bn: "সাম্প্রতিক প্রবন্ধ" },
-          intro: {
-            en: "No published articles or news items are included in the prospectus.",
-            bn: "প্রসপেক্টাসে প্রকাশিত কোনো প্রবন্ধ বা সংবাদের তথ্য নেই।",
-          },
           collection: "blog",
           limit: 3,
           viewAll: {
@@ -254,10 +241,6 @@ export const pages: Page[] = [
         data: {
           eyebrow: { en: "Our people", bn: "আমাদের মানুষ" },
           title: { en: "Scholars and team", bn: "আলেম ও দল" },
-          intro: {
-            en: "Names, roles and biographies have not been provided.",
-            bn: "নাম, পদবি ও জীবনীসংক্রান্ত তথ্য এখনো দেওয়া হয়নি।",
-          },
           collection: "scholars",
           limit: 4,
           viewAll: {
@@ -286,8 +269,8 @@ export const pages: Page[] = [
             bn: "আপনার কথা শুনতে আমরা আগ্রহী",
           },
           intro: {
-            en: "[TODO: official phone number, email and full postal address are not provided.]",
-            bn: "[TODO: অফিসিয়াল ফোন নম্বর, ইমেইল ও পূর্ণ ডাক-ঠিকানা দেওয়া হয়নি।]",
+            en: "Send us a message and we will reply as soon as we can.",
+            bn: "আমাদের বার্তা পাঠান, আমরা যত দ্রুত সম্ভব উত্তর দেব।",
           },
         },
       },

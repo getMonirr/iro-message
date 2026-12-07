@@ -1,29 +1,32 @@
 import type { SiteSettings } from "@/types/content";
 
+// PLACEHOLDER content. Replace from docs/prospectus.md (or edit in the admin).
 export const settings: SiteSettings = {
   orgName: {
     en: "Islamic Research Organization",
-    bn: "ইসলামিক রিসার্চ অর্গানাইজেশন [VERIFY: official Bangla spelling]",
+    bn: "ইসলামিক রিসার্চ অর্গানাইজেশন",
   },
   orgShortName: "IRO",
   tagline: {
-    en: "Knowledge • Research • Dawah • Humanitarian Service [VERIFY: back cover uses Education]",
-    bn: "জ্ঞান • গবেষণা • দাওয়াহ • মানবকল্যাণ [VERIFY: পেছনের প্রচ্ছদে ‘জ্ঞান’-এর বদলে ‘শিক্ষা’ রয়েছে]",
+    en: "Spreading authentic Islamic knowledge to mankind",
+    bn: "মানবজাতির কাছে খাঁটি ইসলামী জ্ঞান পৌঁছে দেওয়া",
   },
-  logo: "/images/logo-mark.svg",
+  logo: "/images/iro-logo.png",
   contact: {
-    phone: "[TODO: official phone number not provided]",
-    email: "[TODO: official email address not provided]",
+    phone: "+880 0000-000000",
+    email: "info@example.org",
     address: {
-      en: "Kahalgoan, Fulbaria, Mymensingh (base area only; full address [TODO])",
-      bn: "কাহালগাঁও, ফুলবাড়িয়া, ময়মনসিংহ (শুধু ভিত্তি এলাকা; পূর্ণ ঠিকানা [TODO])",
+      en: "Street address, City, Country",
+      bn: "রাস্তার ঠিকানা, শহর, দেশ",
     },
-    shortAddress: {
-      en: "Kahalgoan, Fulbaria, Mymensingh (base area)",
-      bn: "কাহালগাঁও, ফুলবাড়িয়া, ময়মনসিংহ (ভিত্তি এলাকা)",
-    },
+    shortAddress: { en: "City, Country", bn: "শহর, দেশ" },
   },
-  social: [],
+  social: [
+    { platform: "facebook", url: "https://facebook.com/" },
+    { platform: "x", url: "https://x.com/" },
+    { platform: "youtube", url: "https://youtube.com/" },
+    { platform: "instagram", url: "https://instagram.com/" },
+  ],
   nav: [
     { id: "home", label: { en: "Home", bn: "হোম" }, href: "/" },
     {
@@ -65,13 +68,50 @@ export const settings: SiteSettings = {
     },
   ],
   prayerTimes: {
-    visible: false,
-    items: [],
+    visible: true,
+    items: [
+      {
+        id: "fajr",
+        name: { en: "Fajr", bn: "ফজর" },
+        begins: "05:00 AM",
+        iqamah: "05:30 AM",
+      },
+      {
+        id: "dhuhr",
+        name: { en: "Dhuhr", bn: "যোহর" },
+        begins: "12:10 PM",
+        iqamah: "01:15 PM",
+      },
+      {
+        id: "asr",
+        name: { en: "Asr", bn: "আসর" },
+        begins: "03:30 PM",
+        iqamah: "04:15 PM",
+      },
+      {
+        id: "maghrib",
+        name: { en: "Maghrib", bn: "মাগরিব" },
+        begins: "05:25 PM",
+        iqamah: "05:30 PM",
+      },
+      {
+        id: "isha",
+        name: { en: "Isha", bn: "এশা" },
+        begins: "06:45 PM",
+        iqamah: "07:30 PM",
+      },
+      {
+        id: "jummah",
+        name: { en: "Jummah", bn: "জুমা" },
+        begins: "12:30 PM",
+        iqamah: "01:15 PM",
+      },
+    ],
   },
   footer: {
     about: {
-      en: "A non-political, non-profit Islamic institution dedicated to education, research, dawah and humanitarian service.",
-      bn: "শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণে নিবেদিত একটি অরাজনৈতিক, অলাভজনক ইসলামী প্রতিষ্ঠান।",
+      en: "A center that spreads authentic Islamic knowledge and serves the community through social activities.",
+      bn: "খাঁটি ইসলামী জ্ঞান ছড়িয়ে দেওয়া এবং সামাজিক কার্যক্রমের মাধ্যমে সমাজের সেবা করাই আমাদের লক্ষ্য।",
     },
     quickLinks: [
       { label: { en: "About Us", bn: "আমাদের সম্পর্কে" }, href: "/about" },
@@ -88,14 +128,14 @@ export const settings: SiteSettings = {
   footerCta: {
     visible: true,
     eyebrow: {
-      en: "Get involved",
-      bn: "অংশগ্রহণ করুন",
+      en: "Become a part of our community",
+      bn: "আমাদের পরিবারের অংশ হোন",
     },
     title: {
-      en: "Help build a lasting legacy of knowledge and service.",
-      bn: "জ্ঞান ও মানবকল্যাণের স্থায়ী উত্তরাধিকার গড়তে অংশ নিন।",
+      en: "Inspired by our work? Join us today.",
+      bn: "আমাদের কাজ ভালো লেগেছে? আজই আমাদের সাথে যুক্ত হোন।",
     },
-    buttonLabel: { en: "Ways to participate", bn: "অংশগ্রহণের উপায়" },
+    buttonLabel: { en: "Get in touch", bn: "যোগাযোগ করুন" },
     href: "/contact",
   },
   seo: {
@@ -104,9 +144,9 @@ export const settings: SiteSettings = {
       bn: "ইসলামিক রিসার্চ অর্গানাইজেশন (IRO)",
     },
     description: {
-      en: "Islamic Research Organization (IRO) is a non-political, non-profit institution dedicated to education, research, dawah and humanitarian service.",
-      bn: "IRO একটি অরাজনৈতিক, অলাভজনক প্রতিষ্ঠান; শিক্ষা, গবেষণা, দাওয়াহ ও মানবকল্যাণে নিবেদিত।",
+      en: "IRO spreads authentic Islamic knowledge and serves people through education, research and social activities.",
+      bn: "IRO শিক্ষা, গবেষণা ও সামাজিক কার্যক্রমের মাধ্যমে খাঁটি ইসলামী জ্ঞান ছড়িয়ে দেয় এবং মানুষের সেবা করে।",
     },
-    ogImage: "/images/logo-mark.svg",
+    ogImage: "/images/placeholder-landscape.svg",
   },
 };
