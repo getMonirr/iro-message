@@ -3,6 +3,7 @@ import {
   toggleSectionAction,
 } from "@/app/(admin)/admin/actions";
 import { AboutForm } from "@/components/admin/AboutForm";
+import { OrganizationProfileForm } from "@/components/admin/OrganizationProfileForm";
 import { SectionStarterForm } from "@/components/admin/SectionStarterForm";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -126,6 +127,9 @@ export default async function PagesAdmin({
                   ) : null}
                   {s.type === "about" ? (
                     <AboutForm pageSlug={page.slug} section={s} />
+                  ) : null}
+                  {s.type === "organizationProfile" ? (
+                    <OrganizationProfileForm pageSlug={page.slug} section={s} />
                   ) : null}
                 </li>
               ))}

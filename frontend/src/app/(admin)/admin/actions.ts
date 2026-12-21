@@ -191,6 +191,92 @@ export async function saveAboutSectionAction(formData: FormData) {
   redirect("/admin/pages?saved=about");
 }
 
+export async function saveOrganizationProfileSectionAction(formData: FormData) {
+  await requireAdmin();
+  const page = await getPage(str(formData, "pageSlug"));
+  if (!page) redirect("/admin/pages?error=organization-profile");
+
+  const sectionId = str(formData, "sectionId");
+  const target = page.sections.find(
+    (section): section is Extract<Section, { type: "organizationProfile" }> =>
+      section.id === sectionId && section.type === "organizationProfile",
+  );
+  if (!target) redirect("/admin/pages?error=organization-profile");
+
+  const localized = (key: string) => ({
+    en: str(formData, `${key}_en`),
+    bn: str(formData, `${key}_bn`),
+  });
+
+  const data = target.data;
+  const updated = {
+    ...data,
+    extendedIntroduction: {
+      title: localized("extended_title"),
+      body: localized("extended_body"),
+    },
+    longTermCommitments: {
+      title: localized("commitments_title"),
+      items: data.longTermCommitments.items.map((item) => ({
+        ...item,
+        text: localized(`commitment_${item.id}`),
+      })),
+    },
+    corePrinciples: {
+      title: localized("principles_title"),
+      intro: localized("principles_intro"),
+      items: data.corePrinciples.items.map((item) => ({
+        ...item,
+        title: localized(`principle_${item.id}_title`),
+        text: localized(`principle_${item.id}_text`),
+      })),
+    },
+    programs: {
+      title: localized("programs_title"),
+      intro: localized("programs_intro"),
+      items: data.programs.items.map((item) => ({
+        ...item,
+        title: localized(`program_${item.id}_title`),
+        text: localized(`program_${item.id}_text`),
+      })),
+    },
+    achievements: {
+      title: localized("achievements_title"),
+      intro: localized("achievements_intro"),
+      items: data.achievements.items.map((item) => ({
+        ...item,
+        value:
+          Number(str(formData, `achievement_${item.id}_value`)) || item.value,
+        label: localized(`achievement_${item.id}`),
+      })),
+    },
+    socialActivities: {
+      title: localized("social_title"),
+      intro: localized("social_intro"),
+      items: data.socialActivities.items.map((item) => ({
+        ...item,
+        title: localized(`social_${item.id}_title`),
+        text: localized(`social_${item.id}_text`),
+      })),
+    },
+  };
+
+  const hasMissingText =
+    JSON.stringify(updated).includes('"en":""') ||
+    JSON.stringify(updated).includes('"bn":""');
+  if (hasMissingText) redirect("/admin/pages?error=organization-profile");
+
+  page.sections = page.sections.map((section) =>
+    section.id === sectionId && section.type === "organizationProfile"
+      ? { ...section, data: updated }
+      : section,
+  );
+  await savePage(page);
+  refresh();
+  revalidatePath("/admin/pages");
+  redirect("/admin/pages?saved=organization-profile");
+}
+
 export async function saveSettingsAction(formData: FormData) {
   await requireAdmin();
   const s = await getSettings();

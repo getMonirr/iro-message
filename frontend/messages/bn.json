@@ -59,6 +59,16 @@
     "phoneLabel": "ফোন",
     "emailLabel": "ইমেইল"
   },
+  "OrganizationProfile": {
+    "extendedEyebrow": "সংস্থার পরিচিতি",
+    "commitmentsEyebrow": "আমাদের দিকনির্দেশনা",
+    "principlesEyebrow": "ভিত্তি",
+    "programsEyebrow": "আমরা যা করি",
+    "achievementsEyebrow": "যাচাইযোগ্য অর্জন",
+    "socialEyebrow": "মানুষ ও সমাজ",
+    "ongoing": "চলমান",
+    "planned": "পরিকল্পিত"
+  },
   "PageSections": {
     "sectionStarter": "সেকশনের সূচনা",
     "about": "পরিচিতি সেকশন",
@@ -81,7 +91,20 @@
     "saved": "সেকশন হালনাগাদ হয়েছে।",
     "required": "সংরক্ষণের আগে দুই ভাষার সব ঘর পূরণ করুন।",
     "savedAbout": "পরিচিতি সেকশন হালনাগাদ হয়েছে।",
-    "aboutRequired": "সংরক্ষণের আগে পরিচিতি সেকশনের প্রয়োজনীয় ঘর দুই ভাষায় পূরণ করুন।"
+    "aboutRequired": "সংরক্ষণের আগে পরিচিতি সেকশনের প্রয়োজনীয় ঘর দুই ভাষায় পূরণ করুন।",
+    "organizationProfile": "সংস্থার প্রোফাইল",
+    "extendedTitle": "বিস্তারিত পরিচিতির শিরোনাম",
+    "extendedBody": "বিস্তারিত পরিচিতি",
+    "commitments": "দীর্ঘমেয়াদি অঙ্গীকার",
+    "corePrinciples": "মূলনীতি",
+    "programs": "কার্যক্রম ও উদ্যোগ",
+    "achievements": "এ পর্যন্ত অর্জন",
+    "socialActivities": "সমাজসেবামূলক কার্যক্রম",
+    "introduction": "ভূমিকা",
+    "itemTitle": "আইটেমের শিরোনাম",
+    "itemText": "আইটেমের বিবরণ",
+    "statLabel": "পরিসংখ্যানের বিবরণ",
+    "achievementNumbers": "অর্জনের সংখ্যা"
   },
   "NotFound": {
     "title": "পৃষ্ঠাটি পাওয়া যায়নি",

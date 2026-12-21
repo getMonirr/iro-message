@@ -203,6 +203,47 @@ export interface RichTextData {
   body: LocalizedText;
 }
 
+export interface OrganizationProfileData {
+  extendedIntroduction: {
+    title: LocalizedText;
+    body: LocalizedText;
+  };
+  longTermCommitments: {
+    title: LocalizedText;
+    items: { id: string; text: LocalizedText }[];
+  };
+  corePrinciples: {
+    title: LocalizedText;
+    intro: LocalizedText;
+    items: { id: string; title: LocalizedText; text: LocalizedText }[];
+  };
+  programs: {
+    title: LocalizedText;
+    intro: LocalizedText;
+    items: {
+      id: string;
+      title: LocalizedText;
+      text: LocalizedText;
+      status: "ongoing" | "planned";
+    }[];
+  };
+  achievements: {
+    title: LocalizedText;
+    intro: LocalizedText;
+    items: {
+      id: string;
+      value: number;
+      suffix?: string;
+      label: LocalizedText;
+    }[];
+  };
+  socialActivities: {
+    title: LocalizedText;
+    intro: LocalizedText;
+    items: { id: string; title: LocalizedText; text: LocalizedText }[];
+  };
+}
+
 export interface ContactData {
   eyebrow: LocalizedText;
   title: LocalizedText;
@@ -223,6 +264,10 @@ export type Section =
   | (BaseSection & { type: "prayerTimes"; data: PrayerTimesData })
   | (BaseSection & { type: "collectionFeed"; data: CollectionFeedData })
   | (BaseSection & { type: "richText"; data: RichTextData })
+  | (BaseSection & {
+      type: "organizationProfile";
+      data: OrganizationProfileData;
+    })
   | (BaseSection & { type: "contact"; data: ContactData });
 
 export type SectionType = Section["type"];

@@ -5,6 +5,7 @@ import { CardGrid } from "./CardGrid";
 import { CollectionFeed } from "./CollectionFeed";
 import { Contact } from "./Contact";
 import { Hero } from "./Hero";
+import { OrganizationProfile } from "./OrganizationProfile";
 import { PrayerTimes } from "./PrayerTimes";
 import { RichText } from "./RichText";
 import { SectionStarter } from "./SectionStarter";
@@ -88,6 +89,14 @@ export async function SectionRenderer({
             case "richText":
               return (
                 <RichText
+                  key={section.id}
+                  data={section.data}
+                  locale={locale}
+                />
+              );
+            case "organizationProfile":
+              return (
+                <OrganizationProfile
                   key={section.id}
                   data={section.data}
                   locale={locale}

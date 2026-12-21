@@ -59,6 +59,16 @@
     "phoneLabel": "Phone",
     "emailLabel": "Email"
   },
+  "OrganizationProfile": {
+    "extendedEyebrow": "Organization overview",
+    "commitmentsEyebrow": "Our direction",
+    "principlesEyebrow": "Foundation",
+    "programsEyebrow": "What we do",
+    "achievementsEyebrow": "Verified impact",
+    "socialEyebrow": "People and community",
+    "ongoing": "Ongoing",
+    "planned": "Planned"
+  },
   "PageSections": {
     "sectionStarter": "Section starter",
     "about": "About section",
@@ -81,7 +91,20 @@
     "saved": "Section updated.",
     "required": "Complete both languages before saving.",
     "savedAbout": "About section updated.",
-    "aboutRequired": "Complete the required About fields in both languages."
+    "aboutRequired": "Complete the required About fields in both languages.",
+    "organizationProfile": "Organization profile",
+    "extendedTitle": "Extended introduction heading",
+    "extendedBody": "Extended introduction",
+    "commitments": "Long-term commitments",
+    "corePrinciples": "Core principles",
+    "programs": "Programs and activities",
+    "achievements": "Achievements so far",
+    "socialActivities": "Social activities",
+    "introduction": "Introduction",
+    "itemTitle": "Item heading",
+    "itemText": "Item text",
+    "statLabel": "Statistic label",
+    "achievementNumbers": "Achievement numbers"
   },
   "NotFound": {
     "title": "Page not found",
