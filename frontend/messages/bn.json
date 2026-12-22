@@ -59,6 +59,13 @@
     "phoneLabel": "ফোন",
     "emailLabel": "ইমেইল"
   },
+  "Programs": {
+    "ongoing": "চলমান",
+    "planned": "পরিকল্পিত",
+    "readMore": "বিস্তারিত পড়ুন",
+    "backToPrograms": "সব কার্যক্রমে ফিরে যান",
+    "viewAll": "সব কার্যক্রম দেখুন"
+  },
   "OrganizationProfile": {
     "extendedEyebrow": "সংস্থার পরিচিতি",
     "commitmentsEyebrow": "আমাদের দিকনির্দেশনা",
@@ -104,7 +111,18 @@
     "itemTitle": "আইটেমের শিরোনাম",
     "itemText": "আইটেমের বিবরণ",
     "statLabel": "পরিসংখ্যানের বিবরণ",
-    "achievementNumbers": "অর্জনের সংখ্যা"
+    "achievementNumbers": "অর্জনের সংখ্যা",
+    "programsSection": "কার্যক্রম সেকশন",
+    "programsIntro": "কার্যক্রমের পরিচিতি",
+    "programNumber": "কার্যক্রম",
+    "programSummary": "সংক্ষিপ্ত বিবরণ",
+    "programDescription": "বিস্তারিত বিবরণ",
+    "programImage": "কার্যক্রমের ছবির পাথ",
+    "programStatus": "কার্যক্রমের অবস্থা",
+    "ongoing": "চলমান",
+    "planned": "পরিকল্পিত",
+    "savedPrograms": "কার্যক্রম সেকশন হালনাগাদ হয়েছে।",
+    "programsRequired": "দুই ভাষায় সব কার্যক্রমের ঘর পূরণ করুন।"
   },
   "NotFound": {
     "title": "পৃষ্ঠাটি পাওয়া যায়নি",

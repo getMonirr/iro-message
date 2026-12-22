@@ -59,6 +59,13 @@
     "phoneLabel": "Phone",
     "emailLabel": "Email"
   },
+  "Programs": {
+    "ongoing": "Ongoing",
+    "planned": "Planned",
+    "readMore": "Read more",
+    "backToPrograms": "Back to all programs",
+    "viewAll": "View all programs"
+  },
   "OrganizationProfile": {
     "extendedEyebrow": "Organization overview",
     "commitmentsEyebrow": "Our direction",
@@ -104,7 +111,18 @@
     "itemTitle": "Item heading",
     "itemText": "Item text",
     "statLabel": "Statistic label",
-    "achievementNumbers": "Achievement numbers"
+    "achievementNumbers": "Achievement numbers",
+    "programsSection": "Programs section",
+    "programsIntro": "Programs introduction",
+    "programNumber": "Program",
+    "programSummary": "Summary",
+    "programDescription": "Detailed description",
+    "programImage": "Program image path",
+    "programStatus": "Program status",
+    "ongoing": "Ongoing",
+    "planned": "Planned",
+    "savedPrograms": "Programs section updated.",
+    "programsRequired": "Complete all program fields in both languages."
   },
   "NotFound": {
     "title": "Page not found",

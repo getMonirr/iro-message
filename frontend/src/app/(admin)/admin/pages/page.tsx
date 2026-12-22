@@ -4,6 +4,7 @@ import {
 } from "@/app/(admin)/admin/actions";
 import { AboutForm } from "@/components/admin/AboutForm";
 import { OrganizationProfileForm } from "@/components/admin/OrganizationProfileForm";
+import { ProgramsForm } from "@/components/admin/ProgramsForm";
 import { SectionStarterForm } from "@/components/admin/SectionStarterForm";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { listPages } from "@/services/contentService";
+import { listPages, listPrograms } from "@/services/contentService";
 import { ArrowDown, ArrowUp, Eye, EyeOff } from "lucide-react";
 import enMessages from "../../../../../messages/en.json";
 
@@ -23,7 +24,11 @@ export default async function PagesAdmin({
 }: {
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
-  const [query, allPages] = await Promise.all([searchParams, listPages()]);
+  const [query, allPages, programs] = await Promise.all([
+    searchParams,
+    listPages(),
+    listPrograms(),
+  ]);
   const pages = allPages.filter((p) => p.sections.length > 0);
   const labels = enMessages.PageSections;
   return (
@@ -46,6 +51,16 @@ export default async function PagesAdmin({
       {query.error === "about" ? (
         <p role="alert" className="text-sm text-destructive">
           {labels.aboutRequired}
+        </p>
+      ) : null}
+      {query.saved === "programs-section" ? (
+        <p role="status" className="text-sm text-primary">
+          {labels.savedPrograms}
+        </p>
+      ) : null}
+      {query.error === "programs-section" ? (
+        <p role="alert" className="text-sm text-destructive">
+          {labels.programsRequired}
         </p>
       ) : null}
       <div>
@@ -130,6 +145,13 @@ export default async function PagesAdmin({
                   ) : null}
                   {s.type === "organizationProfile" ? (
                     <OrganizationProfileForm pageSlug={page.slug} section={s} />
+                  ) : null}
+                  {s.type === "programs" ? (
+                    <ProgramsForm
+                      pageSlug={page.slug}
+                      section={s}
+                      programs={programs}
+                    />
                   ) : null}
                 </li>
               ))}

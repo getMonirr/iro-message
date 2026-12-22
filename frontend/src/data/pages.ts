@@ -62,21 +62,27 @@ const statsSection = {
     items: [
       {
         id: "s1",
-        value: 0,
+        value: 300,
         suffix: "+",
-        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
+        label: { en: "Books in our open library", bn: "ওপেন লাইব্রেরির বই" },
       },
       {
         id: "s2",
-        value: 0,
+        value: 350,
         suffix: "+",
-        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
+        label: {
+          en: "Families received winter clothing",
+          bn: "শীতবস্ত্রপ্রাপ্ত পরিবার",
+        },
       },
       {
         id: "s3",
-        value: 0,
+        value: 300,
         suffix: "+",
-        label: { en: "Placeholder statistic", bn: "প্লেসহোল্ডার পরিসংখ্যান" },
+        label: {
+          en: "Students in knowledge competitions",
+          bn: "জ্ঞান প্রতিযোগিতায় শিক্ষার্থী",
+        },
       },
     ],
   },
@@ -191,19 +197,26 @@ export const pages: Page[] = [
         },
       },
       {
-        id: "home-programs",
+        id: "home-programs-starter",
         visible: true,
-        type: "cardGrid",
+        type: "sectionStarter",
         data: {
+          icon: "/images/section_start_shape.webp",
           eyebrow: { en: "What we do", bn: "আমরা যা করি" },
           title: { en: "Our programs", bn: "আমাদের কার্যক্রম" },
+        },
+      },
+      {
+        id: "home-programs",
+        visible: true,
+        type: "programs",
+        data: {
           intro: {
-            en: "Placeholder: a short introduction to the programs.",
-            bn: "প্লেসহোল্ডার: কার্যক্রমের সংক্ষিপ্ত পরিচিতি।",
+            en: "An integrated effort in education, knowledge, dawah and humanitarian service.",
+            bn: "শিক্ষা, বিশুদ্ধ জ্ঞান, দাওয়াহ ও মানবকল্যাণের সমন্বিত উদ্যোগ।",
           },
-          columns: 4,
-          source: "programs",
-          limit: 4,
+          columns: 3,
+          limit: 6,
           background: "ivory",
         },
       },

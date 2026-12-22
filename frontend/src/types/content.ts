@@ -116,7 +116,10 @@ export interface Program {
   slug: string;
   title: LocalizedText;
   excerpt: LocalizedText;
+  description: LocalizedText;
+  status: "ongoing" | "planned";
   image: string;
+  imageAlt: LocalizedText;
 }
 
 // ---------- Pages and sections ----------
@@ -171,6 +174,13 @@ export interface CardGridData {
   intro?: LocalizedText;
   columns: 3 | 4;
   source: "programs";
+  limit: number;
+  background: "light" | "ivory";
+}
+
+export interface ProgramsSectionData {
+  intro: LocalizedText;
+  columns: 2 | 3 | 4;
   limit: number;
   background: "light" | "ivory";
 }
@@ -261,6 +271,7 @@ export type Section =
   | (BaseSection & { type: "about"; data: AboutData })
   | (BaseSection & { type: "stats"; data: StatsData })
   | (BaseSection & { type: "cardGrid"; data: CardGridData })
+  | (BaseSection & { type: "programs"; data: ProgramsSectionData })
   | (BaseSection & { type: "prayerTimes"; data: PrayerTimesData })
   | (BaseSection & { type: "collectionFeed"; data: CollectionFeedData })
   | (BaseSection & { type: "richText"; data: RichTextData })

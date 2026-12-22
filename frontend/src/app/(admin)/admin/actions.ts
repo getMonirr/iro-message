@@ -6,8 +6,10 @@ import {
   deletePost,
   getPage,
   getSettings,
+  listPrograms,
   savePage,
   savePost,
+  saveProgram,
   saveSettings,
 } from "@/services/contentService";
 import type { Post, PostType, Section } from "@/types/content";
@@ -275,6 +277,72 @@ export async function saveOrganizationProfileSectionAction(formData: FormData) {
   refresh();
   revalidatePath("/admin/pages");
   redirect("/admin/pages?saved=organization-profile");
+}
+
+export async function saveProgramsSectionAction(formData: FormData) {
+  await requireAdmin();
+  const page = await getPage(str(formData, "pageSlug"));
+  if (!page) redirect("/admin/pages?error=programs-section");
+
+  const sectionId = str(formData, "sectionId");
+  const target = page.sections.find(
+    (section): section is Extract<Section, { type: "programs" }> =>
+      section.id === sectionId && section.type === "programs",
+  );
+  if (!target) redirect("/admin/pages?error=programs-section");
+
+  const localized = (key: string) => ({
+    en: str(formData, `${key}_en`),
+    bn: str(formData, `${key}_bn`),
+  });
+  const intro = localized("intro");
+  const programs = await listPrograms();
+  const updatedPrograms = programs.map((program) => {
+    const rawStatus = str(formData, `program_${program.id}_status`);
+    return {
+      ...program,
+      title: localized(`program_${program.id}_title`),
+      excerpt: localized(`program_${program.id}_summary`),
+      description: localized(`program_${program.id}_description`),
+      imageAlt: localized(`program_${program.id}_imageAlt`),
+      image: str(formData, `program_${program.id}_image`),
+      status:
+        rawStatus === "planned" ? ("planned" as const) : ("ongoing" as const),
+    };
+  });
+
+  const requiredText = [intro.en, intro.bn];
+  const invalidProgram = updatedPrograms.some(
+    (program) =>
+      !program.image ||
+      [
+        program.title.en,
+        program.title.bn,
+        program.excerpt.en,
+        program.excerpt.bn,
+        program.description.en,
+        program.description.bn,
+        program.imageAlt.en,
+        program.imageAlt.bn,
+      ].some((value) => !value),
+  );
+  if (requiredText.some((value) => !value) || invalidProgram) {
+    redirect("/admin/pages?error=programs-section");
+  }
+
+  page.sections = page.sections.map((section) =>
+    section.id === sectionId && section.type === "programs"
+      ? {
+          ...section,
+          data: { ...section.data, intro },
+        }
+      : section,
+  );
+  await savePage(page);
+  await Promise.all(updatedPrograms.map(saveProgram));
+  refresh();
+  revalidatePath("/admin/pages");
+  redirect("/admin/pages?saved=programs-section");
 }
 
 export async function saveSettingsAction(formData: FormData) {

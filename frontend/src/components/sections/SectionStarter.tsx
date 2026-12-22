@@ -15,7 +15,7 @@ export function SectionStarter({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="bg-background pt-12 pb-8 md:pt-16 md:pb-10"
+      className="bg-background pt-12 pb-8 md:pt-16 md:pb-0"
     >
       <Container className="flex flex-col items-center text-center">
         <Image
