@@ -97,13 +97,43 @@ export async function deletePost(id: string): Promise<void> {
   store.posts = store.posts.filter((p) => p.id !== id);
 }
 
-// ---------- Events, people, programs (read now; add CRUD with /build-admin-editor) ----------
-export async function listEvents(limit?: number): Promise<EventItem[]> {
+// ---------- Events ----------
+export async function listEvents(
+  limit?: number,
+  includeDrafts = false,
+): Promise<EventItem[]> {
   const result = store.events
-    .filter((e) => e.isPublished)
-    .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+    .filter((event) => includeDrafts || event.isPublished)
+    .sort((a, b) => {
+      if (!a.startsAt) return b.startsAt ? 1 : 0;
+      if (!b.startsAt) return -1;
+      return a.startsAt.localeCompare(b.startsAt);
+    });
   return clone(limit ? result.slice(0, limit) : result);
 }
+export async function getEventBySlug(
+  slug: string,
+): Promise<EventItem | undefined> {
+  const event = store.events.find(
+    (item) => item.slug === slug && item.isPublished,
+  );
+  return event ? clone(event) : undefined;
+}
+export async function getEventById(id: string): Promise<EventItem | undefined> {
+  const event = store.events.find((item) => item.id === id);
+  return event ? clone(event) : undefined;
+}
+export async function saveEvent(event: EventItem): Promise<void> {
+  const exists = store.events.some((item) => item.id === event.id);
+  store.events = exists
+    ? store.events.map((item) => (item.id === event.id ? clone(event) : item))
+    : [clone(event), ...store.events];
+}
+export async function deleteEvent(id: string): Promise<void> {
+  store.events = store.events.filter((event) => event.id !== id);
+}
+
+// ---------- People and programs ----------
 export async function listPeople(limit?: number): Promise<Person[]> {
   return clone(limit ? store.people.slice(0, limit) : store.people);
 }

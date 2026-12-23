@@ -1,5 +1,6 @@
 import { Container } from "@/components/brand/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { OrganizationSidebar } from "@/components/pages/OrganizationSidebar";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { tx } from "@/lib/localize";
@@ -31,17 +32,17 @@ export async function ProgramDetailPage({
         ]}
       />
       <section className="section-y bg-background">
-        <Container className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-secondary">
-            <Image
-              src={program.image}
-              alt={tx(program.imageAlt, locale)}
-              fill
-              sizes="(min-width: 1024px) 540px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex min-w-0 flex-col items-start gap-6">
+        <Container className="grid items-start gap-12 lg:grid-cols-12">
+          <article className="flex min-w-0 flex-col gap-6 lg:col-span-8">
+            <div className="relative aspect-video overflow-hidden rounded-lg border border-border bg-secondary">
+              <Image
+                src={program.image}
+                alt={tx(program.imageAlt, locale)}
+                fill
+                sizes="(min-width: 1024px) 540px, 100vw"
+                className="object-cover"
+              />
+            </div>
             <span className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold text-foreground">
               {t(program.status)}
             </span>
@@ -58,7 +59,8 @@ export async function ProgramDetailPage({
             <Button asChild variant="outline" className="mt-2">
               <Link href="/programs">{t("backToPrograms")}</Link>
             </Button>
-          </div>
+          </article>
+          <OrganizationSidebar locale={locale} />
         </Container>
       </section>
     </>

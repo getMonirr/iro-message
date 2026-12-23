@@ -3,7 +3,7 @@ import { EventCard } from "@/components/cards/EventCard";
 import { PersonCard } from "@/components/cards/PersonCard";
 import { ProgramCard } from "@/components/cards/ProgramCard";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { dayAndMonth, tx } from "@/lib/localize";
+import { formatDate, tx } from "@/lib/localize";
 import {
   getPage,
   listEvents,
@@ -22,10 +22,11 @@ export async function CollectionPage({
   kind: "events" | "scholars" | "programs";
   locale: Locale;
 }) {
-  const [page, t, th] = await Promise.all([
+  const [page, t, th, te] = await Promise.all([
     getPage(kind),
     getTranslations({ locale, namespace: "Common" }),
     getTranslations({ locale, namespace: "Header" }),
+    getTranslations({ locale, namespace: "Events" }),
   ]);
   const tp = await getTranslations({ locale, namespace: "Programs" });
   if (!page) notFound();
@@ -34,17 +35,24 @@ export async function CollectionPage({
   let cols = "lg:grid-cols-3";
   if (kind === "events") {
     items = (await listEvents()).map((e) => {
-      const { day, month } = dayAndMonth(e.startsAt, locale);
       return (
         <EventCard
           key={e.id}
           title={tx(e.title, locale)}
           excerpt={tx(e.excerpt, locale)}
           image={e.image}
-          day={day}
-          month={month}
-          time={e.time}
-          location={tx(e.location, locale)}
+          imageAlt={tx(e.imageAlt, locale)}
+          href={`/events/${e.slug}`}
+          status={e.status}
+          statusLabel={te(e.status)}
+          schedule={
+            tx(e.schedule, locale) ||
+            (e.startsAt ? formatDate(e.startsAt, locale) : te("dateTbd"))
+          }
+          time={tx(e.time, locale) || te("timeTbd")}
+          location={tx(e.location, locale) || te("locationTbd")}
+          locationLabel={te("location")}
+          readMore={te("viewDetails")}
         />
       );
     });

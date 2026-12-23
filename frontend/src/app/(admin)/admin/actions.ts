@@ -3,16 +3,27 @@
 import { requireAdmin } from "@/lib/adminAuth";
 import { slugify } from "@/lib/utils";
 import {
+  deleteEvent,
   deletePost,
   getPage,
   getSettings,
   listPrograms,
+  saveEvent,
   savePage,
   savePost,
   saveProgram,
   saveSettings,
 } from "@/services/contentService";
-import type { Post, PostType, Section } from "@/types/content";
+import type {
+  EventItem,
+  EventStatus,
+  EventsSectionData,
+  Post,
+  PostType,
+  Section,
+  StatIcon,
+  StatsData,
+} from "@/types/content";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -57,6 +68,84 @@ export async function deletePostAction(formData: FormData) {
   await deletePost(str(formData, "id"));
   refresh();
   redirect("/admin/posts");
+}
+
+export async function saveEventAction(formData: FormData) {
+  await requireAdmin();
+  const localized = (key: string) => ({
+    en: str(formData, `${key}_en`),
+    bn: str(formData, `${key}_bn`),
+  });
+  const title = localized("title");
+  const excerpt = localized("excerpt");
+  const content = localized("content");
+  const imageAlt = localized("imageAlt");
+  const schedule = localized("schedule");
+  const time = localized("time");
+  const location = localized("location");
+  const galleryAlt = localized("galleryAlt");
+  const statusValue = str(formData, "status");
+  const status: EventStatus = ["ongoing", "upcoming", "closed"].includes(
+    statusValue,
+  )
+    ? (statusValue as EventStatus)
+    : "upcoming";
+  const image = str(formData, "image");
+  const galleryPaths = str(formData, "gallery")
+    .split(/\r?\n/)
+    .map((path) => path.trim())
+    .filter(Boolean);
+  const startsAtDate = str(formData, "startsAt");
+  const id = str(formData, "id") || `event-${Date.now()}`;
+
+  if (
+    !title.en ||
+    !title.bn ||
+    !excerpt.en ||
+    !excerpt.bn ||
+    !content.en ||
+    !content.bn ||
+    !image ||
+    !imageAlt.en ||
+    !imageAlt.bn ||
+    !schedule.en ||
+    !schedule.bn ||
+    (galleryPaths.length > 0 && (!galleryAlt.en || !galleryAlt.bn)) ||
+    ((time.en || time.bn) && (!time.en || !time.bn)) ||
+    ((location.en || location.bn) && (!location.en || !location.bn))
+  ) {
+    redirect("/admin/events?error=required");
+  }
+
+  const event: EventItem = {
+    id,
+    slug: slugify(str(formData, "slug") || title.en) || `event-${Date.now()}`,
+    status,
+    title,
+    excerpt,
+    content,
+    image,
+    imageAlt,
+    gallery: galleryPaths.map((galleryImage) => ({
+      image: galleryImage,
+      alt: galleryAlt,
+    })),
+    startsAt: startsAtDate ? `${startsAtDate}T00:00:00` : undefined,
+    time: time.en && time.bn ? time : undefined,
+    schedule,
+    location: location.en && location.bn ? location : undefined,
+    isPublished: formData.get("isPublished") === "on",
+  };
+  await saveEvent(event);
+  refresh();
+  redirect("/admin/events");
+}
+
+export async function deleteEventAction(formData: FormData) {
+  await requireAdmin();
+  await deleteEvent(str(formData, "id"));
+  refresh();
+  redirect("/admin/events");
 }
 
 export async function toggleSectionAction(formData: FormData) {
@@ -122,6 +211,150 @@ export async function saveSectionStarterAction(formData: FormData) {
   refresh();
   revalidatePath("/admin/pages");
   redirect("/admin/pages?saved=section-starter");
+}
+
+export async function saveStatsSectionAction(formData: FormData) {
+  await requireAdmin();
+  const page = await getPage(str(formData, "pageSlug"));
+  if (!page) redirect("/admin/pages?error=stats-section");
+
+  const sectionId = str(formData, "sectionId");
+  const target = page.sections.find(
+    (section): section is Extract<Section, { type: "stats" }> =>
+      section.id === sectionId && section.type === "stats",
+  );
+  if (!target) redirect("/admin/pages?error=stats-section");
+
+  const allowedIcons: StatIcon[] = [
+    "bookOpen",
+    "readers",
+    "learners",
+    "centers",
+    "families",
+    "competition",
+    "trees",
+    "institutions",
+  ];
+  const layout = str(formData, "layout");
+  if (!["strip", "achievement-grid", "icon-grid"].includes(layout)) {
+    redirect("/admin/pages?error=stats-section");
+  }
+
+  const localized = (key: string) => ({
+    en: str(formData, `${key}_en`),
+    bn: str(formData, `${key}_bn`),
+  });
+  const items = target.data.items.map((item) => {
+    const valueText = str(formData, `value_${item.id}`);
+    const value = Number(valueText);
+    const iconText = str(formData, `icon_${item.id}`);
+    const image = str(formData, `image_${item.id}`);
+    const label = localized(`label_${item.id}`);
+    const description = localized(`description_${item.id}`);
+    const imageAlt = localized(`imageAlt_${item.id}`);
+    const hasDescription = Boolean(description.en || description.bn);
+
+    if (
+      !valueText ||
+      !Number.isInteger(value) ||
+      value < 0 ||
+      !allowedIcons.includes(iconText as StatIcon) ||
+      !label.en ||
+      !label.bn ||
+      (image && (!imageAlt.en || !imageAlt.bn))
+    ) {
+      redirect("/admin/pages?error=stats-section");
+    }
+
+    return {
+      ...item,
+      value,
+      prefix: str(formData, `prefix_${item.id}`) || undefined,
+      suffix: str(formData, `suffix_${item.id}`) || undefined,
+      label,
+      description: hasDescription ? description : undefined,
+      icon: iconText as StatIcon,
+      image: image || undefined,
+      imageAlt: image ? imageAlt : undefined,
+    };
+  });
+  const data: StatsData = {
+    ...target.data,
+    layout: layout as StatsData["layout"],
+    items,
+  };
+
+  page.sections = page.sections.map((section) =>
+    section.id === sectionId && section.type === "stats"
+      ? { ...section, data }
+      : section,
+  );
+  await savePage(page);
+  refresh();
+  revalidatePath("/admin/pages");
+  redirect("/admin/pages?saved=stats-section");
+}
+
+export async function saveEventsSectionAction(formData: FormData) {
+  await requireAdmin();
+  const page = await getPage(str(formData, "pageSlug"));
+  if (!page) redirect("/admin/pages?error=events-section");
+
+  const sectionId = str(formData, "sectionId");
+  const target = page.sections.find(
+    (section): section is Extract<Section, { type: "events" }> =>
+      section.id === sectionId && section.type === "events",
+  );
+  if (!target) redirect("/admin/pages?error=events-section");
+
+  const localized = (key: string) => ({
+    en: str(formData, `${key}_en`),
+    bn: str(formData, `${key}_bn`),
+  });
+  const eyebrow = localized("eyebrow");
+  const title = localized("title");
+  const intro = localized("intro");
+  const viewAllLabel = localized("viewAllLabel");
+  const limit = Number(str(formData, "limit"));
+  const href = str(formData, "viewAllHref");
+  const background = str(formData, "background");
+
+  if (
+    !eyebrow.en ||
+    !eyebrow.bn ||
+    !title.en ||
+    !title.bn ||
+    !intro.en ||
+    !intro.bn ||
+    !viewAllLabel.en ||
+    !viewAllLabel.bn ||
+    !Number.isInteger(limit) ||
+    limit < 1 ||
+    limit > 8 ||
+    !href ||
+    !["light", "ivory"].includes(background)
+  ) {
+    redirect("/admin/pages?error=events-section");
+  }
+
+  const data: EventsSectionData = {
+    ...target.data,
+    eyebrow,
+    title,
+    intro,
+    limit,
+    viewAll: { label: viewAllLabel, href },
+    background: background as EventsSectionData["background"],
+  };
+  page.sections = page.sections.map((section) =>
+    section.id === sectionId && section.type === "events"
+      ? { ...section, data }
+      : section,
+  );
+  await savePage(page);
+  refresh();
+  revalidatePath("/admin/pages");
+  redirect("/admin/pages?saved=events-section");
 }
 
 export async function saveAboutSectionAction(formData: FormData) {

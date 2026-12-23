@@ -88,6 +88,131 @@ const statsSection = {
   },
 };
 
+const homeAchievementStats = {
+  id: "home-achievements",
+  visible: true,
+  type: "stats" as const,
+  data: {
+    layout: "achievement-grid" as const,
+    items: [
+      {
+        id: "library-books",
+        value: 300,
+        suffix: "+",
+        label: { en: "Books in the open library", bn: "ওপেন লাইব্রেরির বই" },
+        description: {
+          en: "Islamic books and references across several languages.",
+          bn: "বিভিন্ন ভাষার ইসলামিক বই ও রেফারেন্স।",
+        },
+        icon: "bookOpen" as const,
+      },
+      {
+        id: "library-readers",
+        value: 100,
+        prefix: "~",
+        label: { en: "Regular library readers", bn: "নিয়মিত পাঠক" },
+        description: {
+          en: "Readers who regularly use the open library.",
+          bn: "ওপেন লাইব্রেরির নিয়মিত পাঠক।",
+        },
+        icon: "readers" as const,
+      },
+      {
+        id: "quran-learners",
+        value: 100,
+        suffix: "+",
+        label: {
+          en: "Quran and Fard 'Ayn learners",
+          bn: "কুরআন ও ফরযে 'আইন শিক্ষার্থী",
+        },
+        description: {
+          en: "Reached through Ramadan learning sessions.",
+          bn: "রমাদানের শিক্ষা কার্যক্রমের মাধ্যমে অংশ নিয়েছেন।",
+        },
+        icon: "learners" as const,
+      },
+      {
+        id: "learning-centers",
+        value: 3,
+        label: { en: "Ramadan learning centers", bn: "রমাদান শিক্ষা কেন্দ্র" },
+        description: {
+          en: "Quran and Fard 'Ayn lessons were held during Ramadan.",
+          bn: "রমাদানে কুরআন ও ফরযে 'আইন শিক্ষা কার্যক্রম অনুষ্ঠিত হয়েছে।",
+        },
+        icon: "centers" as const,
+        image: "/images/placeholder-landscape.svg",
+        imageAlt: {
+          en: "Illustrative placeholder for IRO learning activities",
+          bn: "IRO-র শিক্ষা কার্যক্রমের জন্য অস্থায়ী চিত্র",
+        },
+      },
+    ],
+  },
+};
+
+const homeCurrentStats = {
+  id: "home-current-stats",
+  visible: true,
+  type: "stats" as const,
+  data: {
+    layout: "icon-grid" as const,
+    items: [
+      {
+        id: "winter-families",
+        value: 350,
+        suffix: "+",
+        label: {
+          en: "Families reached with winter clothing",
+          bn: "শীতবস্ত্র পেয়েছেন যে পরিবারগুলো",
+        },
+        description: {
+          en: "Blankets delivered directly to families.",
+          bn: "পরিবারগুলোর হাতে সরাসরি কম্বল পৌঁছে দেওয়া হয়েছে।",
+        },
+        icon: "families" as const,
+      },
+      {
+        id: "competition-participants",
+        value: 300,
+        suffix: "+",
+        label: {
+          en: "Knowledge competition participants",
+          bn: "ইসলামি জ্ঞান প্রতিযোগিতায় অংশগ্রহণকারী",
+        },
+        description: {
+          en: "Students from two educational institutions.",
+          bn: "দুটি শিক্ষাপ্রতিষ্ঠানের শিক্ষার্থী।",
+        },
+        icon: "competition" as const,
+      },
+      {
+        id: "trees-planted",
+        value: 30,
+        suffix: "+",
+        label: { en: "Trees planted", bn: "রোপণ করা গাছ" },
+        description: {
+          en: "Tree planting is documented for the current year.",
+          bn: "চলতি বছরের বৃক্ষরোপণ কার্যক্রমের তথ্য।",
+        },
+        icon: "trees" as const,
+      },
+      {
+        id: "tree-planting-institutions",
+        value: 10,
+        label: {
+          en: "Educational institutions reached",
+          bn: "অংশ নেওয়া শিক্ষাপ্রতিষ্ঠান",
+        },
+        description: {
+          en: "Institutions involved in the tree-planting program.",
+          bn: "বৃক্ষরোপণ কর্মসূচিতে যুক্ত শিক্ষাপ্রতিষ্ঠান।",
+        },
+        icon: "institutions" as const,
+      },
+    ],
+  },
+};
+
 export const pages: Page[] = [
   {
     id: "page-home",
@@ -184,6 +309,20 @@ export const pages: Page[] = [
         data: { ...aboutSection.data, showHeading: false },
       },
       {
+        id: "home-achievements-starter",
+        visible: true,
+        type: "sectionStarter",
+        data: {
+          icon: "/images/section_start_shape.webp",
+          eyebrow: { en: "Achievements so far", bn: "এ পর্যন্ত অর্জন" },
+          title: {
+            en: "Knowledge shared, people served",
+            bn: "জ্ঞানচর্চা ও মানুষের কল্যাণে অর্জন",
+          },
+        },
+      },
+      homeAchievementStats,
+      {
         id: "home-prayer",
         visible: true,
         type: "prayerTimes",
@@ -220,7 +359,39 @@ export const pages: Page[] = [
           background: "ivory",
         },
       },
-      { ...statsSection, id: "home-stats" },
+      {
+        id: "home-current-stats-starter",
+        visible: true,
+        type: "sectionStarter",
+        data: {
+          icon: "/images/section_start_shape.webp",
+          eyebrow: { en: "Current stats", bn: "বর্তমান পরিসংখ্যান" },
+          title: { en: "Our work in numbers", bn: "সংখ্যায় আমাদের কার্যক্রম" },
+        },
+      },
+      homeCurrentStats,
+      {
+        id: "home-events",
+        visible: true,
+        type: "events",
+        data: {
+          eyebrow: { en: "Gather, learn, serve", bn: "একসাথে শিখি, সেবা করি" },
+          title: {
+            en: "Events & regular activities",
+            bn: "আয়োজন ও নিয়মিত কার্যক্রম",
+          },
+          intro: {
+            en: "Explore IRO's recurring learning and community activities.",
+            bn: "IRO-র নিয়মিত শিক্ষা ও সমাজসেবামূলক কার্যক্রম সম্পর্কে জানুন।",
+          },
+          limit: 4,
+          viewAll: {
+            label: { en: "View all events", bn: "সব আয়োজন দেখুন" },
+            href: "/events",
+          },
+          background: "ivory",
+        },
+      },
       {
         id: "home-articles",
         visible: true,

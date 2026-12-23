@@ -3,9 +3,11 @@ import {
   toggleSectionAction,
 } from "@/app/(admin)/admin/actions";
 import { AboutForm } from "@/components/admin/AboutForm";
+import { EventsSectionForm } from "@/components/admin/EventsSectionForm";
 import { OrganizationProfileForm } from "@/components/admin/OrganizationProfileForm";
 import { ProgramsForm } from "@/components/admin/ProgramsForm";
 import { SectionStarterForm } from "@/components/admin/SectionStarterForm";
+import { StatsForm } from "@/components/admin/StatsForm";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,6 +63,26 @@ export default async function PagesAdmin({
       {query.error === "programs-section" ? (
         <p role="alert" className="text-sm text-destructive">
           {labels.programsRequired}
+        </p>
+      ) : null}
+      {query.saved === "stats-section" ? (
+        <p role="status" className="text-sm text-primary">
+          {labels.savedStats}
+        </p>
+      ) : null}
+      {query.error === "stats-section" ? (
+        <p role="alert" className="text-sm text-destructive">
+          {labels.statsRequired}
+        </p>
+      ) : null}
+      {query.saved === "events-section" ? (
+        <p role="status" className="text-sm text-primary">
+          {labels.savedEvents}
+        </p>
+      ) : null}
+      {query.error === "events-section" ? (
+        <p role="alert" className="text-sm text-destructive">
+          {labels.eventsRequired}
         </p>
       ) : null}
       <div>
@@ -152,6 +174,12 @@ export default async function PagesAdmin({
                       section={s}
                       programs={programs}
                     />
+                  ) : null}
+                  {s.type === "stats" ? (
+                    <StatsForm pageSlug={page.slug} section={s} />
+                  ) : null}
+                  {s.type === "events" ? (
+                    <EventsSectionForm pageSlug={page.slug} section={s} />
                   ) : null}
                 </li>
               ))}

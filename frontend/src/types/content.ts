@@ -93,13 +93,25 @@ export interface Post {
 export interface EventItem {
   id: string;
   slug: string;
+  status: EventStatus;
   title: LocalizedText;
   excerpt: LocalizedText;
+  content: LocalizedText;
   image: string;
-  startsAt: string; // ISO date-time
-  time: string;
-  location: LocalizedText;
+  imageAlt: LocalizedText;
+  gallery: EventGalleryImage[];
+  startsAt?: string; // ISO date-time; omit until a date is confirmed
+  time?: LocalizedText;
+  schedule?: LocalizedText;
+  location?: LocalizedText;
   isPublished: boolean;
+}
+
+export type EventStatus = "ongoing" | "closed" | "upcoming";
+
+export interface EventGalleryImage {
+  image: string;
+  alt: LocalizedText;
 }
 
 export interface Person {
@@ -164,8 +176,29 @@ export interface AboutData {
   cta?: CtaLink;
 }
 
+export type StatIcon =
+  | "bookOpen"
+  | "readers"
+  | "learners"
+  | "centers"
+  | "families"
+  | "competition"
+  | "trees"
+  | "institutions";
+
 export interface StatsData {
-  items: { id: string; value: number; suffix?: string; label: LocalizedText }[];
+  layout?: "strip" | "achievement-grid" | "icon-grid";
+  items: {
+    id: string;
+    value: number;
+    prefix?: string;
+    suffix?: string;
+    label: LocalizedText;
+    description?: LocalizedText;
+    icon?: StatIcon;
+    image?: string;
+    imageAlt?: LocalizedText;
+  }[];
 }
 
 export interface CardGridData {
@@ -205,6 +238,15 @@ export interface CollectionFeedData {
   collection: FeedCollection;
   limit: number;
   viewAll?: CtaLink;
+  background: "light" | "ivory";
+}
+
+export interface EventsSectionData {
+  eyebrow: LocalizedText;
+  title: LocalizedText;
+  intro: LocalizedText;
+  limit: number;
+  viewAll: CtaLink;
   background: "light" | "ivory";
 }
 
@@ -273,6 +315,7 @@ export type Section =
   | (BaseSection & { type: "cardGrid"; data: CardGridData })
   | (BaseSection & { type: "programs"; data: ProgramsSectionData })
   | (BaseSection & { type: "prayerTimes"; data: PrayerTimesData })
+  | (BaseSection & { type: "events"; data: EventsSectionData })
   | (BaseSection & { type: "collectionFeed"; data: CollectionFeedData })
   | (BaseSection & { type: "richText"; data: RichTextData })
   | (BaseSection & {
